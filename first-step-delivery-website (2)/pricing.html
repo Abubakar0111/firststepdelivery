@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pricing &amp; Booking — Container Shipping | First Step Delivery Services</title>
+<meta name="description" content="Check container shipping prices with First Step Delivery Services, add to cart and book your delivery. Single and double container options across UAE, KSA and worldwide." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.shop{padding:80px 0 90px;background:var(--paper)}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.product{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:.35s;position:relative}
+.product:hover{box-shadow:var(--shadow-md);border-color:var(--sky)}
+.product .p-top{background:linear-gradient(150deg,var(--navy),var(--blue));color:#fff;padding:26px 28px;position:relative;overflow:hidden}
+.product .p-top::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 70%)}
+.p-icon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:16px}
+.p-icon svg{width:30px;height:30px;color:#fff}
+.product .p-top h3{font-size:1.5rem;font-weight:700;position:relative}
+.product .p-top .p-range{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;color:var(--sky-soft);margin-top:6px;position:relative}
+.p-body{padding:26px 28px;display:flex;flex-direction:column;gap:16px;flex:1}
+.p-body p.p-desc{color:var(--slate);font-size:.95rem}
+.p-feat{list-style:none;display:grid;gap:8px}
+.p-feat li{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:var(--ink)}
+.p-feat li svg{width:17px;height:17px;color:var(--blue-bright);flex:none;margin-top:2px}
+.p-price-now{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.p-price-now .amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.9rem;color:var(--navy)}
+.p-price-now .cur{font-weight:600;color:var(--blue-bright);font-size:1rem}
+.p-price-now .per{font-size:.82rem;color:var(--slate)}
+.p-controls{display:grid;gap:12px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;width:fit-content}
+.qty button{width:38px;height:38px;border:0;background:#fff;font-size:1.2rem;color:var(--navy);cursor:pointer;transition:.2s}
+.qty button:hover{background:var(--sky-faint);color:var(--blue)}
+.qty input{width:44px;text-align:center;border:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--ink)}
+.qty input:focus{outline:none}
+.p-actions{display:flex;gap:10px;flex-wrap:wrap}
+.p-actions .btn{flex:1;justify-content:center;min-width:130px}
+
+.info-band{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.info-band svg{width:26px;height:26px;color:var(--blue);flex:none}
+.info-band p{font-size:.92rem;color:var(--slate);margin:0}
+
+/* cart drawer */
+.cart-panel{position:fixed;inset:0 0 0 auto;width:min(92vw,420px);background:#fff;z-index:130;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(10,26,63,.25)}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.cart-head h3{font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.cart-close{width:38px;height:38px;border:0;background:var(--paper);border-radius:10px;cursor:pointer;font-size:1.3rem;color:var(--navy);transition:.2s}
+.cart-close:hover{background:var(--sky-faint);color:var(--blue)}
+.cart-items{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.cart-empty{text-align:center;color:var(--slate);padding:50px 20px}
+.cart-empty svg{width:54px;height:54px;color:var(--line);margin-bottom:14px}
+.cart-empty p{font-size:.95rem}
+.ci-card{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.ci-card .ci-emoji{width:44px;height:44px;border-radius:11px;flex:none;background:linear-gradient(135deg,var(--blue-bright),var(--sky));display:grid;place-items:center}
+.ci-card .ci-emoji svg{width:22px;height:22px;color:#fff}
+.ci-card .ci-mid{flex:1;min-width:0}
+.ci-card h4{font-size:.98rem;font-weight:700;margin-bottom:2px}
+.ci-card .ci-tier{font-size:.78rem;color:var(--slate);margin-bottom:8px}
+.ci-card .ci-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ci-card .qty{transform:scale(.85);transform-origin:left}
+.ci-card .ci-price{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--navy);font-size:.98rem;white-space:nowrap}
+.ci-remove{background:none;border:0;color:#c0392b;font-size:.78rem;cursor:pointer;padding:4px;text-decoration:underline}
+.cart-foot{border-top:1px solid var(--line);padding:20px 24px;background:var(--paper)}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.cart-total .ct-lab{font-weight:600;color:var(--slate)}
+.cart-total .ct-amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.7rem;color:var(--navy)}
+.cart-total .ct-amt span{font-size:.9rem;color:var(--blue-bright)}
+.cart-foot .btn{width:100%;justify-content:center;margin-top:8px}
+.cart-note{font-size:.76rem;color:var(--slate);text-align:center;margin-top:10px}
+
+/* checkout */
+.checkout{padding:0 0 90px;background:var(--paper);display:none}
+.checkout.show{display:block}
+.checkout .wrap{max-width:960px}
+.co-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden}
+.co-grid{display:grid;grid-template-columns:1.2fr .8fr}
+.co-form{padding:34px}
+.co-form h3{font-size:1.3rem;font-weight:700;margin-bottom:4px}
+.co-form .co-step{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-bright);margin-bottom:20px;display:block}
+.co-form h4.co-sec{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:22px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card-badges{display:flex;gap:8px;margin-left:auto}
+.card-badges span{font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--sky-faint);color:var(--blue)}
+.card-badges-img{height:26px;width:auto;margin-left:auto;flex:none;opacity:.95}
+.co-sec-row{display:flex;align-items:center}
+.co-summary{background:linear-gradient(160deg,var(--navy-deep),var(--navy));color:#fff;padding:34px}
+.co-summary h3{font-size:1.1rem;font-weight:700;margin-bottom:20px}
+.co-line{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:#c3d3f2;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.co-line span:last-child{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#fff;white-space:nowrap}
+.co-grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:16px;border-top:2px solid rgba(56,189,248,.4)}
+.co-grand .g-lab{font-weight:600}
+.co-grand .g-amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.6rem}
+.co-grand .g-amt span{font-size:.85rem;color:var(--sky-soft)}
+.co-secure{margin-top:20px;display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:#9fb2da}
+.co-secure svg{width:18px;height:18px;color:var(--sky);flex:none;margin-top:1px}
+.co-form .btn{width:100%;justify-content:center;margin-top:20px}
+.pay-error{display:none;margin-top:18px;border-radius:14px;border:1.5px solid #f2b8b5;background:#fdecea;padding:18px 20px}
+.pay-error.show{display:block;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pay-error .pe-head{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.pay-error .pe-head svg{width:24px;height:24px;color:#c0392b;flex:none}
+.pay-error .pe-head strong{color:#a5281f;font-size:1.02rem;font-family:'Space Grotesk',sans-serif}
+.pay-error p{font-size:.9rem;color:#7a2820;margin-bottom:14px}
+.pe-contact{display:grid;gap:10px}
+.pe-contact a,.pe-contact div{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid #f2c9c6;border-radius:11px;padding:11px 14px;font-size:.9rem;color:var(--ink)}
+.pe-contact .pe-ic{width:36px;height:36px;border-radius:9px;flex:none;background:linear-gradient(135deg,var(--blue-bright),var(--sky));display:grid;place-items:center}
+.pe-contact .pe-ic svg{width:18px;height:18px;color:#fff}
+.pe-contact .pe-lab{font-size:.7rem;color:var(--slate);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.pe-contact .pe-val{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--navy)}
+.pe-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pe-actions .btn{flex:1;min-width:150px;margin-top:0}
+
+@media(max-width:900px){.product-grid{grid-template-columns:1fr}.co-grid{grid-template-columns:1fr}.co-summary{order:-1}}
+@media(max-width:620px){.p-actions .btn{flex:1 1 100%}.co-form,.co-summary{padding:26px 22px}.shop-head{gap:16px}.shop-head .btn{width:100%;justify-content:center}}
+@media(max-width:480px){.cart-btn-label{display:none}.p-top,.p-body{padding-left:22px;padding-right:22px}.card-badges-img{height:22px}.pe-actions .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<header id="site-header" data-solid="true">
+  <div class="wrap nav">
+    <a href="index.html#home" class="brand" aria-label="First Step Delivery Services home">
+      <img class="mark-img" src="assets/logo.svg" alt="">
+      <span>First Step Delivery<small>Delivery Services</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#coverage">Coverage</a>
+      <a href="pricing.html" class="active">Pricing</a>
+      <a href="careers.html">Careers</a>
+      <a href="index.html#ceo">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-primary cart-btn" id="openCart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 6Zm0 0-.7-3H3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="#fff"/><circle cx="17" cy="20" r="1.5" fill="#fff"/></svg>
+        <span class="cart-btn-label">Cart</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#coverage">Coverage</a>
+  <a href="pricing.html">Pricing &amp; Booking</a>
+  <a href="careers.html">Careers</a>
+  <a href="index.html#ceo">About Rizwan</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="#" class="btn btn-primary" id="openCartMobile">View Cart</a>
+</aside>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Pricing &amp; Booking</span>
+    <h1>Book your <span class="grad">container shipping</span> online</h1>
+    <p>Transparent pricing for container freight across the UAE, KSA and worldwide. Choose your size, add it to your cart, and reserve your delivery in minutes.</p>
+    <div class="crumbs"><a href="index.html#home">Home</a> <span>/</span> <span>Pricing</span></div>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="wrap">
+    <div class="shop-head reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Container options</span>
+        <h2>Choose your shipping container</h2>
+        <p>Select a size to see the price, set your quantity, then add it to your cart.</p>
+      </div>
+      <button class="btn btn-outline cart-btn" id="openCart2">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 6Zm0 0-.7-3H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        View cart<span class="cart-count" id="cartCount2" style="background:var(--blue);color:#fff">0</span>
+      </button>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- SINGLE CONTAINER -->
+      <div class="product reveal" data-id="single" data-name="Single Container">
+        <div class="p-top">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="11" rx="1.5" stroke="#fff" stroke-width="1.7"/><path d="M7 7v11M11 7v11M15 7v11" stroke="#fff" stroke-width="1.3"/></svg></div>
+          <h3>Single Container</h3>
+          <div class="p-range">10,000 – 19,000 AED</div>
+        </div>
+        <div class="p-body">
+          <p class="p-desc">One shipping container, door-to-door. Ideal for a home move, a business consignment or a single bulk shipment.</p>
+          <ul class="p-feat">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Loading &amp; secure sealing included</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full tracking &amp; customs support</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UAE, KSA &amp; worldwide routes</li>
+          </ul>
+          <div class="field" style="margin:0">
+            <label for="tier-single">Container size</label>
+            <select class="tier" id="tier-single">
+              <option value="10000" data-label="20ft Standard">20 ft Standard — 10,000 AED</option>
+              <option value="15000" data-label="40ft Standard">40 ft Standard — 15,000 AED</option>
+              <option value="19000" data-label="40ft High-Cube">40 ft High-Cube — 19,000 AED</option>
+            </select>
+          </div>
+          <div class="p-price-now"><span class="cur">AED</span><span class="amt" id="price-single">10,000</span><span class="per">/ container</span></div>
+          <div class="p-controls">
+            <div class="qty" data-target="single">
+              <button type="button" data-step="-1" aria-label="Decrease">−</button>
+              <input type="text" id="qty-single" value="1" readonly aria-label="Quantity">
+              <button type="button" data-step="1" aria-label="Increase">+</button>
+            </div>
+            <div class="p-actions">
+              <button class="btn btn-outline add-cart" data-id="single">Add to cart</button>
+              <button class="btn btn-primary add-delivery" data-id="single">Add as delivery
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOUBLE CONTAINER -->
+      <div class="product reveal" data-id="double" data-name="Double Container">
+        <div class="p-top">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="12" height="9" rx="1.3" stroke="#fff" stroke-width="1.6"/><rect x="10" y="6" width="12" height="9" rx="1.3" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M5 8v9M17 6v9" stroke="#fff" stroke-width="1.1"/></svg></div>
+          <h3>Double Container</h3>
+          <div class="p-range">15,000 – 30,000 AED</div>
+        </div>
+        <div class="p-body">
+          <p class="p-desc">Two containers shipped together — the best value for larger moves, full inventories or shared consignments.</p>
+          <ul class="p-feat">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Two containers, one coordinated shipment</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority handling &amp; dedicated agent</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Best per-container rate</li>
+          </ul>
+          <div class="field" style="margin:0">
+            <label for="tier-double">Container size</label>
+            <select class="tier" id="tier-double">
+              <option value="15000" data-label="2 × 20ft Standard">2 × 20 ft Standard — 15,000 AED</option>
+              <option value="24000" data-label="2 × 40ft Standard">2 × 40 ft Standard — 24,000 AED</option>
+              <option value="30000" data-label="2 × 40ft High-Cube">2 × 40 ft High-Cube — 30,000 AED</option>
+            </select>
+          </div>
+          <div class="p-price-now"><span class="cur">AED</span><span class="amt" id="price-double">15,000</span><span class="per">/ shipment</span></div>
+          <div class="p-controls">
+            <div class="qty" data-target="double">
+              <button type="button" data-step="-1" aria-label="Decrease">−</button>
+              <input type="text" id="qty-double" value="1" readonly aria-label="Quantity">
+              <button type="button" data-step="1" aria-label="Increase">+</button>
+            </div>
+            <div class="p-actions">
+              <button class="btn btn-outline add-cart" data-id="double">Add to cart</button>
+              <button class="btn btn-primary add-delivery" data-id="double">Add as delivery
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-band reveal">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h.01M11 12h1v4h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Final price depends on route, weight and dates. Prices shown are starting rates — add your container to the cart and our team will confirm the exact quote for your shipment. Need a custom size or bulk booking? <a href="index.html#contact" style="color:var(--blue);font-weight:600">Contact us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="checkout" id="checkout">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:26px">
+      <span class="eyebrow">Secure checkout</span>
+      <h2>Complete your booking</h2>
+    </div>
+    <div class="co-card reveal">
+      <div class="co-grid">
+        <div class="co-form">
+          <span class="co-step">Step 2 of 2 — Payment</span>
+          <h3>Delivery &amp; payment details</h3>
+
+          <h4 class="co-sec">Delivery details</h4>
+          <div class="row-2">
+            <div class="field"><label for="co-name">Full name</label><input type="text" id="co-name" placeholder="Your name"></div>
+            <div class="field"><label for="co-phone">Phone</label><input type="tel" id="co-phone" placeholder="+971 …"></div>
+          </div>
+          <div class="field"><label for="co-email">Email</label><input type="email" id="co-email" placeholder="you@email.com"></div>
+          <div class="row-2">
+            <div class="field"><label for="co-from">Pickup city</label><input type="text" id="co-from" placeholder="e.g. Abu Dhabi"></div>
+            <div class="field"><label for="co-to">Destination</label><input type="text" id="co-to" placeholder="e.g. Jeddah / USA"></div>
+          </div>
+
+          <div class="co-sec-row"><h4 class="co-sec" style="flex:1">Card payment</h4><img src="assets/cards.png" alt="American Express, Mastercard and Visa accepted" class="card-badges-img"></div>
+          <div class="field"><label for="co-card">Card number</label><input type="text" id="co-card" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></div>
+          <div class="field"><label for="co-cardname">Name on card</label><input type="text" id="co-cardname" placeholder="As printed on card"></div>
+          <div class="row-3">
+            <div class="field"><label for="co-exp">Expiry</label><input type="text" id="co-exp" maxlength="5" placeholder="MM/YY"></div>
+            <div class="field"><label for="co-cvv">CVV</label><input type="text" id="co-cvv" inputmode="numeric" maxlength="4" placeholder="123"></div>
+            <div class="field"><label for="co-zip">Postal code</label><input type="text" id="co-zip" placeholder="00000"></div>
+          </div>
+
+          <button class="btn btn-primary" id="payBtn">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M2 10h20" stroke="#fff" stroke-width="1.8"/></svg>
+            Pay <span id="payAmt">AED 0</span> now
+          </button>
+
+          <div class="pay-error" id="payError">
+            <div class="pe-head">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <strong>Payment could not be processed</strong>
+            </div>
+            <p>We're sorry — your payment couldn't be completed right now and your card has <strong>not</strong> been charged. To finish your booking, please contact the owner directly and we'll confirm your shipment straight away:</p>
+            <div class="pe-contact">
+              <a href="tel:+971526571654"><span class="pe-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5 8.8 4l1 3-1.7 1.4a12 12 0 0 0 5.5 5.5L15 12l3 1 .5 2.3c.2 1-.6 2-1.6 1.9A15 15 0 0 1 4.6 5.1c-.1-1 .9-1.8 1.9-1.6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><div class="pe-lab">Call the owner</div><div class="pe-val">+971 52 657 1654</div></div></a>
+              <a href="https://wa.me/971526571654" target="_blank" rel="noopener"><span class="pe-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></span><div><div class="pe-lab">WhatsApp</div><div class="pe-val">+971 52 657 1654</div></div></a>
+              <a href="mailto:rizwan@firstclickdelivery.com"><span class="pe-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="pe-lab">Email the owner</div><div class="pe-val">rizwan@firstclickdelivery.com</div></div></a>
+            </div>
+            <div class="pe-actions">
+              <a class="btn btn-primary" id="emailOrder" href="#">Email my order to the owner</a>
+              <a class="btn btn-outline" href="https://wa.me/971526571654" target="_blank" rel="noopener">Message on WhatsApp</a>
+            </div>
+          </div>
+          <p class="cart-note" style="margin-top:14px">Owner &amp; CEO: Rizwan Manzoor · First Step Delivery Services · Abu Dhabi, UAE</p>
+        </div>
+
+        <div class="co-summary">
+          <h3>Order summary</h3>
+          <div id="coLines"></div>
+          <div class="co-grand"><span class="g-lab">Total</span><span class="g-amt"><span>AED</span> <span id="coTotal">0</span></span></div>
+          <div class="co-secure">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Your details are only used to arrange your delivery. We'll always confirm your final quote before anything is charged.</span>
+          </div>
+          <button class="btn btn-ghost" id="backToShop" style="width:100%;margin-top:20px;justify-content:center">← Back to containers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART DRAWER -->
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M6 6h15l-1.5 9h-12L6 6Zm0 0-.7-3H3" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="var(--navy)"/><circle cx="17" cy="20" r="1.5" fill="var(--navy)"/></svg> Your cart</h3>
+    <button class="cart-close" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span class="ct-lab">Subtotal</span><span class="ct-amt"><span>AED</span> <span id="cartTotal">0</span></span></div>
+    <button class="btn btn-primary" id="checkoutBtn">Continue to checkout
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="cart-note">You won't be charged until your quote is confirmed.</p>
+  </div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff">
+          <img class="mark-img" src="assets/logo.svg" alt="">
+          <span>First Step Delivery<small style="color:var(--sky-soft)">Delivery Services</small></span>
+        </div>
+        <p>Fast, reliable delivery and transport across Abu Dhabi, the UAE and KSA — and worldwide shipping wherever you need to send it.</p>
+        <div class="foot-social">
+          <a href="https://wa.me/971526571654" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+          <a href="mailto:rizwan@firstclickdelivery.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="tel:+971526571654" aria-label="Call"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5 8.8 4l1 3-1.7 1.4a12 12 0 0 0 5.5 5.5L15 12l3 1 .5 2.3c.2 1-.6 2-1.6 1.9A15 15 0 0 1 4.6 5.1c-.1-1 .9-1.8 1.9-1.6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Services</h4><a href="index.html#services">Car Drivers</a><a href="index.html#services">Bike Rides</a><a href="index.html#services">Hiace 12-Seater</a><a href="index.html#services">3-Ton Pickup</a><a href="index.html#services">Worldwide Shipping</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="index.html#coverage">Coverage</a><a href="pricing.html">Pricing &amp; Booking</a><a href="careers.html">Careers</a><a href="index.html#ceo">About Rizwan</a><a href="index.html#contact">Contact</a></div>
+      <div class="foot-col"><h4>Reach us</h4><a href="tel:+971526571654">+971 52 657 1654</a><a href="mailto:rizwan@firstclickdelivery.com">rizwan@firstclickdelivery.com</a><p>Abu Dhabi, United Arab Emirates</p><p>Serving UAE &amp; KSA · Open 24/7</p></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> First Step Delivery Services. All rights reserved.</span><span>Owner &amp; CEO — Rizwan Manzoor</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971526571654" target="_blank" rel="noopener" class="fab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+
+<script src="assets/main.js"></script>
+<script>
+(function(){
+  const AED = (n) => n.toLocaleString('en-US');
+  const products = {
+    single: { name: 'Single Container' },
+    double: { name: 'Double Container' }
+  };
+  let cart = []; // {id, name, tier, price, qty}
+
+  // live price display when tier changes
+  function bindTier(id){
+    const sel = document.getElementById('tier-'+id);
+    const price = document.getElementById('price-'+id);
+    sel.addEventListener('change', () => { price.textContent = AED(parseInt(sel.value,10)); });
+  }
+  bindTier('single'); bindTier('double');
+
+  // qty steppers on product cards
+  document.querySelectorAll('.qty[data-target]').forEach(q => {
+    const input = q.querySelector('input');
+    q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      let v = parseInt(input.value,10) + parseInt(b.dataset.step,10);
+      input.value = Math.max(1, Math.min(20, v));
+    }));
+  });
+
+  function addToCart(id){
+    const sel = document.getElementById('tier-'+id);
+    const price = parseInt(sel.value,10);
+    const tier = sel.options[sel.selectedIndex].dataset.label;
+    const qty = parseInt(document.getElementById('qty-'+id).value,10);
+    const existing = cart.find(i => i.id===id && i.tier===tier);
+    if(existing){ existing.qty += qty; }
+    else { cart.push({ id, name: products[id].name, tier, price, qty }); }
+    renderCart();
+  }
+
+  function cartCount(){ return cart.reduce((s,i)=>s+i.qty,0); }
+  function cartTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+
+  function renderCart(){
+    const count = cartCount();
+    ['cartCount','cartCount2'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent = count; });
+    const wrap = document.getElementById('cartItems');
+    if(cart.length===0){
+      wrap.innerHTML = '<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12L6 6Zm0 0-.7-3H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><p>Your cart is empty.<br>Add a container to get started.</p></div>';
+    } else {
+      wrap.innerHTML = cart.map((i,idx) => (
+        '<div class="ci-card">'+
+          '<span class="ci-emoji"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="11" rx="1.5" stroke="#fff" stroke-width="1.6"/><path d="M8 7v11M12 7v11M16 7v11" stroke="#fff" stroke-width="1.2"/></svg></span>'+
+          '<div class="ci-mid">'+
+            '<h4>'+i.name+'</h4>'+
+            '<div class="ci-tier">'+i.tier+'</div>'+
+            '<div class="ci-controls">'+
+              '<div class="qty"><button type="button" data-idx="'+idx+'" data-step="-1">−</button><input type="text" value="'+i.qty+'" readonly><button type="button" data-idx="'+idx+'" data-step="1">+</button></div>'+
+              '<span class="ci-price">AED '+AED(i.price*i.qty)+'</span>'+
+            '</div>'+
+            '<button class="ci-remove" data-remove="'+idx+'">Remove</button>'+
+          '</div>'+
+        '</div>'
+      )).join('');
+      // qty in cart
+      wrap.querySelectorAll('.qty button').forEach(b => b.addEventListener('click', () => {
+        const idx=+b.dataset.idx; cart[idx].qty = Math.max(1, cart[idx].qty + (+b.dataset.step));
+        renderCart();
+      }));
+      wrap.querySelectorAll('.ci-remove').forEach(b => b.addEventListener('click', () => {
+        cart.splice(+b.dataset.remove,1); renderCart();
+      }));
+    }
+    document.getElementById('cartTotal').textContent = AED(cartTotal());
+  }
+
+  // open/close cart
+  const panel = document.getElementById('cartPanel');
+  const overlay = document.getElementById('overlay');
+  function openCart(){ panel.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeCart(){ panel.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+  ['openCart','openCart2'].forEach(id => { const el=document.getElementById(id); if(el) el.addEventListener('click', openCart); });
+  document.getElementById('openCartMobile').addEventListener('click', (e)=>{ e.preventDefault(); openCart(); });
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+
+  // add buttons
+  document.querySelectorAll('.add-cart').forEach(b => b.addEventListener('click', () => { addToCart(b.dataset.id); openCart(); }));
+  document.querySelectorAll('.add-delivery').forEach(b => b.addEventListener('click', () => { addToCart(b.dataset.id); openCart(); }));
+
+  // checkout
+  const checkout = document.getElementById('checkout');
+  function renderCheckout(){
+    document.getElementById('coLines').innerHTML = cart.map(i =>
+      '<div class="co-line"><span>'+i.name+' — '+i.tier+' × '+i.qty+'</span><span>AED '+AED(i.price*i.qty)+'</span></div>'
+    ).join('');
+    document.getElementById('coTotal').textContent = AED(cartTotal());
+    document.getElementById('payAmt').textContent = 'AED '+AED(cartTotal());
+  }
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if(cart.length===0){ alert('Your cart is empty — add a container first.'); return; }
+    closeCart(); renderCheckout(); checkout.classList.add('show');
+    checkout.scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('backToShop').addEventListener('click', () => {
+    checkout.classList.remove('show');
+    document.querySelector('.shop').scrollIntoView({behavior:'smooth'});
+  });
+
+  // card number light formatting
+  const cardIn = document.getElementById('co-card');
+  cardIn.addEventListener('input', () => {
+    let v = cardIn.value.replace(/\D/g,'').slice(0,16);
+    cardIn.value = v.replace(/(.{4})/g,'$1 ').trim();
+  });
+  const expIn = document.getElementById('co-exp');
+  expIn.addEventListener('input', () => {
+    let v = expIn.value.replace(/\D/g,'').slice(0,4);
+    if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2);
+    expIn.value = v;
+  });
+
+  // build mailto for the order
+  function orderMailto(){
+    const g = (id)=> (document.getElementById(id).value||'').trim();
+    const lines = cart.map(i => '• '+i.name+' — '+i.tier+' × '+i.qty+' = AED '+AED(i.price*i.qty)).join('\n');
+    const subject = 'Container booking request — '+(g('co-name')||'New customer');
+    const body = 'Hello Rizwan,\n\nI tried to book online but the card payment did not go through. I\'d like to complete this booking directly.\n\nMy order:\n'+lines+'\n\nTotal: AED '+AED(cartTotal())+'\n\nMy details:\n• Name: '+(g('co-name')||'—')+'\n• Phone: '+(g('co-phone')||'—')+'\n• Email: '+(g('co-email')||'—')+'\n• Pickup: '+(g('co-from')||'—')+'\n• Destination: '+(g('co-to')||'—')+'\n\nPlease contact me to confirm. Thank you.';
+    return 'mailto:rizwan@firstclickdelivery.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  }
+
+  // pay -> always show the "contact owner" message
+  const payBtn = document.getElementById('payBtn');
+  const payError = document.getElementById('payError');
+  payBtn.addEventListener('click', () => {
+    const need = ['co-name','co-phone','co-email','co-card','co-cardname','co-exp','co-cvv'];
+    const missing = need.some(id => !(document.getElementById(id).value||'').trim());
+    if(missing){ alert('Please complete your delivery and card details to continue.'); return; }
+    payBtn.disabled = true;
+    payBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2" opacity=".3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> Processing…';
+    setTimeout(() => {
+      payBtn.disabled = false;
+      payBtn.innerHTML = 'Try payment again';
+      document.getElementById('emailOrder').href = orderMailto();
+      payError.classList.add('show');
+      payError.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 1400);
+  });
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
