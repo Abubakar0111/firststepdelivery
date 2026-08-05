@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>First Step Delivery Services — Drivers, Rides & Global Shipping | Abu Dhabi, UAE & KSA</title>
+<meta name="description" content="First Step Delivery Services — professional drivers, bike rides, Hiace 12-seater, 3-ton pickup, and worldwide shipping across UAE, KSA and beyond. Based in Abu Dhabi." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.hero{background:radial-gradient(1100px 600px at 82% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(900px 500px at 5% 20%,rgba(37,99,235,.32),transparent 55%),linear-gradient(160deg,var(--navy-deep),var(--navy) 55%,#0c2a6e);color:#fff;padding:150px 0 100px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:7px 15px;border-radius:999px;font-size:.82rem;font-weight:500;color:var(--sky-soft);margin-bottom:22px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.15rem);font-weight:700;margin-bottom:20px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--sky),#a5f3fc,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.14rem;color:#c3d3f2;max-width:520px;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-quick{display:flex;flex-wrap:wrap;gap:22px}
+.hero-quick .q{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#b9c7e8}
+.hero-quick .q svg{width:18px;height:18px;color:var(--sky)}
+.hero-visual{position:relative}
+.hero-img{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.14)}
+.hero-img img{width:100%;display:block}
+.float-badge{position:absolute;background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:11px}
+.float-badge .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue-bright),var(--sky));display:grid;place-items:center;flex:none}
+.float-badge .ic svg{width:20px;height:20px;color:#fff}
+.float-badge .t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;line-height:1}
+.float-badge .s{font-size:.72rem;color:var(--slate)}
+.fb-1{top:-22px;left:-26px}
+.fb-2{bottom:-24px;right:-20px}
+.trust-strip{background:var(--white);padding:34px 0;border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.trust-grid .t-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--navy);line-height:1}
+.trust-grid .t-num span{color:var(--blue-bright)}
+.trust-grid .t-lab{font-size:.86rem;color:var(--slate);margin-top:6px;font-weight:500}
+.services{padding:100px 0;background:var(--paper)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(56,189,248,.08),transparent 55%);opacity:0;transition:.35s}
+.svc-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md);border-color:var(--sky)}
+.svc-card:hover::after{opacity:1}
+.svc-ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(135deg,var(--navy),var(--blue));box-shadow:0 10px 24px rgba(29,78,216,.32)}
+.svc-ic svg{width:30px;height:30px;color:#fff}
+.svc-card h3{font-size:1.32rem;font-weight:700;margin-bottom:10px}
+.svc-card p{color:var(--slate);font-size:.96rem;margin-bottom:16px}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px}
+.svc-tags span{font-size:.75rem;background:var(--sky-faint);color:var(--blue);padding:5px 11px;border-radius:999px;font-weight:600}
+.svc-num{position:absolute;top:22px;right:24px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--line)}
+.coverage{padding:100px 0;background:var(--white)}
+.cov-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.cov-img{aspect-ratio:4/3}
+.cov-list{display:grid;gap:16px;margin-top:26px}
+.cov-item{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.3s}
+.cov-item:hover{border-color:var(--sky);transform:translateX(6px)}
+.cov-item .ci{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-bright),var(--sky))}
+.cov-item .ci svg{width:22px;height:22px;color:#fff}
+.cov-item h4{font-size:1.06rem;font-weight:700;margin-bottom:3px}
+.cov-item p{font-size:.9rem;color:var(--slate)}
+.dest-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dest-tags span{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.dest-tags span::before{content:"\2708";color:var(--blue)}
+.why{padding:100px 0;background:var(--navy-deep);color:#fff;overflow:hidden}
+.why::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% 0,rgba(56,189,248,.18),transparent 60%);pointer-events:none}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;transition:.35s}
+.why-card:hover{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.4);transform:translateY(-6px)}
+.why-card .wic{width:52px;height:52px;border-radius:14px;background:rgba(56,189,248,.16);display:grid;place-items:center;margin-bottom:18px}
+.why-card .wic svg{width:26px;height:26px;color:var(--sky)}
+.why-card h3{font-size:1.18rem;font-weight:700;margin-bottom:9px}
+.why-card p{color:#b9c7e8;font-size:.93rem}
+.ceo{padding:100px 0;background:var(--paper)}
+.ceo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.ceo-photo-wrap{position:relative;max-width:420px}
+.ceo-photo{aspect-ratio:4/5}
+.ceo-quote-badge{position:absolute;bottom:-20px;right:-16px;background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;max-width:230px;box-shadow:var(--shadow-lg)}
+.ceo-quote-badge svg{width:26px;height:26px;color:var(--sky);margin-bottom:6px}
+.ceo-quote-badge p{font-size:.88rem;line-height:1.45;color:#dbe7fb}
+.ceo h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;margin:14px 0 8px}
+.ceo .role{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--blue-bright);margin-bottom:20px;font-size:1.02rem}
+.ceo p.bio{color:var(--slate);margin-bottom:16px;font-size:1.02rem}
+.proud{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 26px}
+.proud .p{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.proud .p .pn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;color:var(--navy)}
+.proud .p .pn span{color:var(--blue-bright)}
+.proud .p .pl{font-size:.82rem;color:var(--slate);margin-top:3px}
+.brands{padding:90px 0;background:var(--white);overflow:hidden}
+.marquee{position:relative;overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:22px;width:max-content;animation:scroll 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee.rev .marquee-track{animation-duration:40s;animation-direction:reverse}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.brand-logo{flex:none;width:190px;height:96px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:.3s;padding:14px}
+.brand-logo:hover{border-color:var(--sky);box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.brand-logo .bl-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);text-align:center;line-height:1.1}
+.brand-logo .bl-sub{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-top:5px}
+.contact{padding:100px 0;background:var(--navy-deep);color:#fff;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 10% 100%,rgba(37,99,235,.28),transparent 55%);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;position:relative;align-items:start}
+.contact-info h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;margin:14px 0 14px}
+.contact-info p.sub{color:#b9c7e8;margin-bottom:30px;font-size:1.05rem}
+.ci-list{display:grid;gap:14px}
+.ci-row{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;transition:.3s}
+.ci-row:hover{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.35)}
+.ci-row .ci-ic{width:46px;height:46px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--blue-bright),var(--sky));display:grid;place-items:center}
+.ci-row .ci-ic svg{width:22px;height:22px;color:#fff}
+.ci-row .ci-lab{font-size:.76rem;color:#9fb2da;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.ci-row .ci-val{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;color:#fff;word-break:break-word}
+.collab-note{margin-top:22px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);border-radius:14px;padding:16px 18px;font-size:.92rem;color:#dbe7fb}
+.collab-note strong{color:#fff}
+.form-card{background:#fff;border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-lg);color:var(--ink)}
+.form-card h3{font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.form-card .fc-sub{color:var(--slate);font-size:.92rem;margin-bottom:22px}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:.78rem;color:var(--slate);text-align:center;margin-top:12px}
+.home-pricing{padding:100px 0;background:var(--white)}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto}
+.hp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;position:relative;transition:.35s;display:flex;flex-direction:column}
+.hp-card:hover{box-shadow:var(--shadow-md);border-color:var(--sky);transform:translateY(-6px)}
+.hp-card.featured{background:linear-gradient(160deg,var(--navy),var(--blue));border:0;color:#fff}
+.hp-tag{position:absolute;top:18px;right:18px;background:var(--sky);color:var(--navy-deep);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.hp-ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,var(--blue-bright),var(--sky))}
+.hp-card.featured .hp-ic{background:rgba(255,255,255,.16)}
+.hp-ic svg{width:28px;height:28px;color:#fff}
+.hp-card h3{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+.hp-price{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
+.hp-price .hp-from{font-size:.82rem;color:var(--slate)}
+.hp-card.featured .hp-price .hp-from{color:var(--sky-soft)}
+.hp-price .hp-amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;color:var(--navy)}
+.hp-card.featured .hp-price .hp-amt{color:#fff}
+.hp-price .hp-cur{font-weight:600;color:var(--blue-bright)}
+.hp-card.featured .hp-price .hp-cur{color:var(--sky-soft)}
+.hp-range{font-size:.84rem;color:var(--slate);margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hp-card.featured .hp-range{color:#c3d3f2;border-color:rgba(255,255,255,.15)}
+.hp-feat{list-style:none;display:grid;gap:9px;margin-bottom:24px}
+.hp-feat li{position:relative;padding-left:26px;font-size:.9rem;color:var(--ink)}
+.hp-card.featured .hp-feat li{color:#dbe7fb}
+.hp-feat li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:2px solid var(--blue-bright);border-bottom:2px solid var(--blue-bright);transform:rotate(-45deg)}
+.hp-card.featured .hp-feat li::before{border-color:var(--sky)}
+.hp-card .btn{margin-top:auto;justify-content:center}
+.hp-cta{max-width:900px;margin:30px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hp-cta h4{font-size:1.15rem;font-weight:700;margin-bottom:2px}
+.hp-cta p{font-size:.9rem;color:var(--slate);margin:0}
+@media(max-width:960px){.hero-grid,.cov-grid,.ceo-grid,.contact-grid{grid-template-columns:1fr;gap:40px}.svc-grid,.why-grid{grid-template-columns:1fr 1fr}.ceo-photo-wrap{margin:0 auto}.hero{padding:130px 0 80px}}
+@media(max-width:620px){.svc-grid,.why-grid,.proud,.trust-grid,.hp-grid{grid-template-columns:1fr}.hp-cta{flex-direction:column;align-items:flex-start;text-align:left}.hp-cta .btn{width:100%;justify-content:center}.trust-grid{grid-template-columns:1fr 1fr;gap:26px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{justify-content:center}.float-badge{display:none}.brand-logo{width:158px;height:86px}.section-head h2{font-size:1.75rem}}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a href="index.html#home" class="brand" aria-label="First Step Delivery Services home">
+      <img class="mark-img" src="assets/logo.svg" alt="">
+      <span>First Step Delivery<small>Delivery Services</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#pricing">Pricing</a>
+      <a href="careers.html">Careers</a>
+      <a href="#ceo">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary nav-desktop-cta">Book Now
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#coverage">Coverage</a>
+  <a href="pricing.html">Pricing &amp; Booking</a>
+  <a href="careers.html">Careers</a>
+  <a href="#ceo">About Rizwan</a>
+  <a href="#brands">Our Clients</a>
+  <a href="#contact">Contact</a>
+  <a href="#collaborate" class="btn btn-ghost">Partner with us</a>
+  <a href="tel:+971526571654" class="btn btn-primary">Call +971 52 657 1654</a>
+</aside>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="hero-badge"><span class="dot"></span>Abu Dhabi · UAE · KSA · Worldwide</span>
+      <h1>Your <span class="grad">first step</span> to fast, reliable delivery.</h1>
+      <p class="lead">Professional drivers, bike riders, group transport, heavy pickups and worldwide shipping — one trusted team moving people and parcels across the Gulf and around the globe.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">Explore Services
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="pricing.html" class="btn btn-ghost">View Pricing</a>
+      </div>
+      <div class="hero-quick">
+        <span class="q"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.5-5.5-2.8 2.8M9.3 14.7l-2.8 2.8m11 0-2.8-2.8M9.3 9.3 6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>24/7 availability</span>
+        <span class="q"><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted by leading brands</span>
+        <span class="q"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>UAE &amp; KSA based</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-img"><img src="assets/global-delivery-sm.jpg" alt="First Step Delivery van with global shipping network across America, Europe, Africa and Asia"></div>
+      <div class="float-badge fb-1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><div class="t">99%</div><div class="s">On-time rate</div></div>
+      </div>
+      <div class="float-badge fb-2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="10" r="2.4" stroke="#fff" stroke-width="1.9"/></svg></span>
+        <div><div class="t">Worldwide</div><div class="s">Air &amp; sea freight</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="wrap trust-grid reveal">
+    <div><div class="t-num" data-count="10000" data-suffix="+">0</div><div class="t-lab">Deliveries completed</div></div>
+    <div><div class="t-num" data-count="10" data-suffix="+">0</div><div class="t-lab">Leading brand partners</div></div>
+    <div><div class="t-num" data-count="24" data-suffix="/7">0</div><div class="t-lab">Support &amp; dispatch</div></div>
+    <div><div class="t-num" data-count="15" data-suffix="+">0</div><div class="t-lab">Countries shipped to</div></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we move</span>
+      <h2>Delivery services built for every need</h2>
+      <p>From a single rider dropping a parcel across town to a container heading overseas — First Step Delivery has the right vehicle and the right driver for the job.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal"><span class="svc-num">01</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11h14l-1.5-4.5A2 2 0 0 0 15.6 5H8.4a2 2 0 0 0-1.9 1.5L5 11Zm0 0v6h2v-2h10v2h2v-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="14" r="1.2" fill="#fff"/><circle cx="16" cy="14" r="1.2" fill="#fff"/></svg></div>
+        <h3>Car Drivers</h3><p>Professional, licensed drivers for personal errands, airport runs, corporate travel or a car you need moved — safe hands behind the wheel, on demand.</p>
+        <div class="svc-tags"><span>Hourly / daily</span><span>Airport runs</span><span>Corporate</span></div>
+      </div>
+      <div class="svc-card reveal"><span class="svc-num">02</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="17" r="3" stroke="#fff" stroke-width="1.8"/><circle cx="18" cy="17" r="3" stroke="#fff" stroke-width="1.8"/><path d="M6 17 12 8h3l2 4m-2 5-3-9M12 8l-1-3H9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Bike Rides</h3><p>Fast, agile two-wheel delivery for food, documents and small parcels. The quickest way through busy city traffic when every minute counts.</p>
+        <div class="svc-tags"><span>Express</span><span>Food &amp; docs</span><span>Same-day</span></div>
+      </div>
+      <div class="svc-card reveal"><span class="svc-num">03</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M3 11h18M8 7v10M13 7v10" stroke="#fff" stroke-width="1.5"/><circle cx="7" cy="19" r="1.4" fill="#fff"/><circle cx="17" cy="19" r="1.4" fill="#fff"/></svg></div>
+        <h3>Hiace 12-Seater</h3><p>Comfortable group transport for teams, events, staff shuttles and family outings. Spacious, air-conditioned and driven by experienced chauffeurs.</p>
+        <div class="svc-tags"><span>12 passengers</span><span>Events</span><span>Staff shuttle</span></div>
+      </div>
+      <div class="svc-card reveal"><span class="svc-num">04</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 15V7h10v8M13 10h4l3 3v2h-2M3 15h2m4 0h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="17" r="2" stroke="#fff" stroke-width="1.8"/></svg></div>
+        <h3>3-Ton Pickup</h3><p>Heavy lifting made simple. Move furniture, equipment, retail stock or bulk cargo with our reliable 3-ton pickups and trained loading crew.</p>
+        <div class="svc-tags"><span>Furniture</span><span>Cargo</span><span>Loading crew</span></div>
+      </div>
+      <div class="svc-card reveal"><span class="svc-num">05</span>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#fff" stroke-width="1.5"/></svg></div>
+        <h3>Worldwide Shipping</h3><p>Send parcels and cargo across borders — USA, Australia, Japan, Singapore and beyond. Door-to-door international logistics with full tracking.</p>
+        <div class="svc-tags"><span>Air &amp; sea</span><span>Door-to-door</span><span>Customs help</span></div>
+      </div>
+      <div class="svc-card reveal" style="background:linear-gradient(160deg,var(--navy),var(--blue));border:0;color:#fff">
+        <span class="svc-num" style="color:rgba(255,255,255,.3)">+</span>
+        <div class="svc-ic" style="background:rgba(255,255,255,.15)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3 style="color:#fff">Book a container online</h3><p style="color:#c3d3f2">Check container shipping prices, add to cart and reserve your delivery in a few clicks.</p>
+        <a href="pricing.html" class="btn btn-light" style="margin-top:6px">See pricing
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" id="coverage">
+  <div class="wrap cov-grid">
+    <div class="reveal">
+      <div class="img-frame cov-img"><img src="assets/global-delivery.jpg" alt="First Step Delivery global shipping network connecting Abu Dhabi, Dubai, Riyadh and Jeddah to America, Europe, Africa and Asia"></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Where we operate</span>
+      <div class="section-head" style="margin-bottom:8px">
+        <h2>Local roots, global reach</h2>
+        <p>Headquartered in Abu Dhabi, moving across the Emirates and Saudi Arabia — and shipping onward to the rest of the world.</p>
+      </div>
+      <div class="cov-list">
+        <div class="cov-item"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="#fff" stroke-width="1.8"/></svg></span><div><h4>United Arab Emirates</h4><p>Abu Dhabi, Dubai, Sharjah &amp; all seven Emirates — city delivery and inter-emirate transport.</p></div></div>
+        <div class="cov-item"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="#fff" stroke-width="1.8"/></svg></span><div><h4>Kingdom of Saudi Arabia</h4><p>Riyadh, Jeddah, Dammam and beyond — cross-border and in-kingdom logistics.</p></div></div>
+        <div class="cov-item"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#fff" stroke-width="1.4"/></svg></span><div><h4>Worldwide Shipping</h4><p>Trusted freight partners delivering your cargo across America, Europe, Africa &amp; Asia.</p></div></div>
+      </div>
+      <div class="dest-tags"><span>USA</span><span>Australia</span><span>Japan</span><span>Singapore</span><span>Everywhere else</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="home-pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin:0 auto 46px">
+      <span class="eyebrow" style="justify-content:center">Pricing</span>
+      <h2>Container shipping, clear pricing</h2>
+      <p style="margin:0 auto">Pick a container, see the price, and book online in minutes. Here's a quick look — head to the booking page for sizes, cart and checkout.</p>
+    </div>
+    <div class="hp-grid">
+      <div class="hp-card reveal">
+        <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="11" rx="1.5" stroke="#fff" stroke-width="1.7"/><path d="M7 7v11M11 7v11M15 7v11" stroke="#fff" stroke-width="1.3"/></svg></div>
+        <h3>Single Container</h3>
+        <div class="hp-price"><span class="hp-from">from</span> <span class="hp-amt">10,000</span> <span class="hp-cur">AED</span></div>
+        <div class="hp-range">Range 10,000 – 19,000 AED · 20ft to 40ft High-Cube</div>
+        <ul class="hp-feat">
+          <li>Door-to-door, loading &amp; sealing included</li>
+          <li>Full tracking &amp; customs support</li>
+          <li>UAE, KSA &amp; worldwide routes</li>
+        </ul>
+        <a href="pricing.html" class="btn btn-outline">View &amp; book</a>
+      </div>
+      <div class="hp-card featured reveal">
+        <span class="hp-tag">Best value</span>
+        <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="12" height="9" rx="1.3" stroke="#fff" stroke-width="1.6"/><rect x="10" y="6" width="12" height="9" rx="1.3" stroke="#fff" stroke-width="1.6"/><path d="M5 8v9M17 6v9" stroke="#fff" stroke-width="1.1"/></svg></div>
+        <h3>Double Container</h3>
+        <div class="hp-price"><span class="hp-from">from</span> <span class="hp-amt">15,000</span> <span class="hp-cur">AED</span></div>
+        <div class="hp-range">Range 15,000 – 30,000 AED · two containers, one shipment</div>
+        <ul class="hp-feat">
+          <li>Priority handling &amp; dedicated agent</li>
+          <li>Best per-container rate</li>
+          <li>Ideal for large moves &amp; full inventories</li>
+        </ul>
+        <a href="pricing.html" class="btn btn-light">View &amp; book</a>
+      </div>
+    </div>
+    <div class="hp-cta reveal">
+      <div>
+        <h4>Ready to ship?</h4>
+        <p>Open the booking page to choose your size, add to cart and reserve your delivery.</p>
+      </div>
+      <a href="pricing.html" class="btn btn-primary">Go to pricing &amp; booking
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="why on-dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why First Step</span>
+      <h2 style="color:#fff">A delivery partner you can count on</h2>
+      <p>We obsess over the details so your parcels, passengers and cargo arrive safely, on time, every time.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Safe &amp; insured</h3><p>Vetted drivers, maintained vehicles and careful handling — your goods are protected from pickup to drop-off.</p></div>
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>On-time, every time</h3><p>Smart dispatch and live routing keep every delivery moving — with a 99% on-time track record.</p></div>
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>One team, every vehicle</h3><p>Bikes, cars, vans, pickups and freight — a single point of contact for all your delivery needs.</p></div>
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.5-5.5-2.8 2.8M9.3 14.7l-2.8 2.8m11 0-2.8-2.8M9.3 9.3 6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Round-the-clock</h3><p>Day or night, weekday or weekend — our dispatch desk is always ready to take your booking.</p></div>
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10h11M3 14h7M14 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Live tracking</h3><p>Know exactly where your delivery is, in real time, from the moment you book.</p></div>
+      <div class="why-card reveal"><div class="wic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M17 6H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Fair, clear pricing</h3><p>Upfront quotes with no hidden fees — you always know what you're paying before you book.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ceo" id="ceo">
+  <div class="wrap ceo-grid">
+    <div class="reveal ceo-photo-wrap">
+      <div class="img-frame ceo-photo"><img src="assets/rizwan.jpg" alt="Rizwan Manzoor, Owner and CEO of First Step Delivery Services"></div>
+      <div class="ceo-quote-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v-2a4 4 0 0 1 0-5Zm10 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v-2a4 4 0 0 1 0-5Z"/></svg>
+        <p>"Every delivery is a promise. We treat yours like it's our own."</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Meet the founder</span>
+      <h2>Rizwan Manzoor</h2>
+      <div class="role">Owner &amp; Chief Executive Officer</div>
+      <p class="bio">Rizwan Manzoor founded First Step Delivery Services with a simple belief: that moving something — a parcel, a person, a pallet — should be effortless, honest and reliable. From a single vehicle to a fleet trusted by some of the region's biggest brands, his hands-on leadership has shaped a company known for showing up on time and going the extra mile.</p>
+      <p class="bio">Under his direction, First Step Delivery has grown across the UAE and into Saudi Arabia, building lasting partnerships with retail, media and healthcare leaders — while never losing the personal, service-first approach the company started with.</p>
+      <div class="proud">
+        <div class="p"><div class="pn">1<span>+</span></div><div class="pl">Company built from the ground up in Abu Dhabi</div></div>
+        <div class="p"><div class="pn">10<span>+</span></div><div class="pl">Major brand partnerships secured</div></div>
+        <div class="p"><div class="pn">2</div><div class="pl">Countries served — UAE &amp; KSA</div></div>
+        <div class="p"><div class="pn">100<span>%</span></div><div class="pl">Commitment to every client, every trip</div></div>
+      </div>
+      <a href="#contact" class="btn btn-primary">Work with Rizwan's team
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="brands" id="brands">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center">Trusted partners</span>
+      <h2>Brands who trust us</h2>
+      <p style="margin:0 auto">Leading names across retail, media and healthcare rely on First Step Delivery to keep things moving.</p>
+    </div>
+  </div>
+  <div class="marquee reveal" aria-label="Partner brands, row 1">
+    <div class="marquee-track">
+      <div class="brand-logo"><div class="bl-name">Cartlow<span class="bl-sub">Re-commerce</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Keeta<span class="bl-sub">Delivery</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Sharaf DG<span class="bl-sub">Electronics</span></div></div>
+      <div class="brand-logo"><div class="bl-name">twofour54<span class="bl-sub">Media Zone</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Amazon<span class="bl-sub">E-commerce</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Cartlow<span class="bl-sub">Re-commerce</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Keeta<span class="bl-sub">Delivery</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Sharaf DG<span class="bl-sub">Electronics</span></div></div>
+      <div class="brand-logo"><div class="bl-name">twofour54<span class="bl-sub">Media Zone</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Amazon<span class="bl-sub">E-commerce</span></div></div>
+    </div>
+  </div>
+  <div class="marquee rev reveal" style="margin-top:22px" aria-label="Partner brands, row 2">
+    <div class="marquee-track">
+      <div class="brand-logo"><div class="bl-name">Jumbo<span class="bl-sub">Electronics</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Burjeel<span class="bl-sub">Holdings</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Media Mania<span class="bl-sub">Agency</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Babyshop<span class="bl-sub">Retail</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Shabab Al Yola<span class="bl-sub">Group</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Jumbo<span class="bl-sub">Electronics</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Burjeel<span class="bl-sub">Holdings</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Media Mania<span class="bl-sub">Agency</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Babyshop<span class="bl-sub">Retail</span></div></div>
+      <div class="brand-logo"><div class="bl-name">Shabab Al Yola<span class="bl-sub">Group</span></div></div>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--slate);font-size:.82rem;margin-top:26px">Swap each card for the brand's real logo image when you have them ready.</p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal" id="collaborate">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let's get you moving</h2>
+      <p class="sub">Book a service, request a quote, or partner with us. Fill in the form and it opens straight in your email to Rizwan — or reach us directly below.</p>
+      <div class="ci-list">
+        <a class="ci-row" href="tel:+971526571654"><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5 8.8 4l1 3-1.7 1.4a12 12 0 0 0 5.5 5.5L15 12l3 1 .5 2.3c.2 1-.6 2-1.6 1.9A15 15 0 0 1 4.6 5.1c-.1-1 .9-1.8 1.9-1.6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><div class="ci-lab">Call / WhatsApp</div><div class="ci-val">+971 52 657 1654</div></div></a>
+        <a class="ci-row" href="mailto:rizwan@firstclickdelivery.com"><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="ci-lab">Email</div><div class="ci-val">rizwan@firstclickdelivery.com</div></div></a>
+        <div class="ci-row"><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="#fff" stroke-width="1.8"/></svg></span><div><div class="ci-lab">Head office</div><div class="ci-val">Abu Dhabi, UAE — serving UAE &amp; KSA</div></div></div>
+        <div class="ci-row"><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="ci-lab">Hours</div><div class="ci-val">Open 24 / 7 — dispatch always on</div></div></div>
+      </div>
+      <div class="collab-note"><strong>Want to collaborate?</strong> We partner with retailers, e-commerce platforms and event teams for ongoing delivery contracts. Choose <em>"Collaboration / Partnership"</em> in the form and we'll be in touch.</div>
+    </div>
+    <div class="form-card reveal">
+      <h3>Send us a message</h3>
+      <p class="fc-sub">This opens your email app addressed to Rizwan with all your details filled in.</p>
+      <form id="contactForm" novalidate>
+        <div class="row-2">
+          <div class="field"><label for="name">Full name</label><input type="text" id="name" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" placeholder="+971 …" required></div>
+        </div>
+        <div class="field"><label for="email">Email address</label><input type="email" id="email" placeholder="you@email.com" required></div>
+        <div class="row-2">
+          <div class="field"><label for="service">Service needed</label>
+            <select id="service"><option>Car Driver</option><option>Bike Ride</option><option>Hiace 12-Seater</option><option>3-Ton Pickup</option><option>Worldwide Shipping</option><option>Container Shipping</option><option>Collaboration / Partnership</option><option>Something else</option></select>
+          </div>
+          <div class="field"><label for="location">Pickup city</label><input type="text" id="location" placeholder="e.g. Abu Dhabi"></div>
+        </div>
+        <div class="field"><label for="message">Details</label><textarea id="message" placeholder="Tell us what you need moved, where to, and when…"></textarea></div>
+        <button type="submit" class="btn btn-primary">Send to Rizwan
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h13m0 0-5-5m5 5-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-note">By sending, your email app opens with the message ready for rizwan@firstclickdelivery.com</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff">
+          <img class="mark-img" src="assets/logo.svg" alt="">
+          <span>First Step Delivery<small style="color:var(--sky-soft)">Delivery Services</small></span>
+        </div>
+        <p>Fast, reliable delivery and transport across Abu Dhabi, the UAE and KSA — and worldwide shipping wherever you need to send it.</p>
+        <div class="foot-social">
+          <a href="https://wa.me/971526571654" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+          <a href="mailto:rizwan@firstclickdelivery.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="tel:+971526571654" aria-label="Call"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5 8.8 4l1 3-1.7 1.4a12 12 0 0 0 5.5 5.5L15 12l3 1 .5 2.3c.2 1-.6 2-1.6 1.9A15 15 0 0 1 4.6 5.1c-.1-1 .9-1.8 1.9-1.6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Services</h4><a href="#services">Car Drivers</a><a href="#services">Bike Rides</a><a href="#services">Hiace 12-Seater</a><a href="#services">3-Ton Pickup</a><a href="#services">Worldwide Shipping</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#coverage">Coverage</a><a href="pricing.html">Pricing &amp; Booking</a><a href="careers.html">Careers</a><a href="#ceo">About Rizwan</a><a href="#contact">Contact</a></div>
+      <div class="foot-col"><h4>Reach us</h4><a href="tel:+971526571654">+971 52 657 1654</a><a href="mailto:rizwan@firstclickdelivery.com">rizwan@firstclickdelivery.com</a><p>Abu Dhabi, United Arab Emirates</p><p>Serving UAE &amp; KSA · Open 24/7</p></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> First Step Delivery Services. All rights reserved.</span><span>Owner &amp; CEO — Rizwan Manzoor</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971526571654" target="_blank" rel="noopener" class="fab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+
+<script src="assets/main.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const g = (id) => (document.getElementById(id).value || '').trim();
+  const name=g('name'), phone=g('phone'), email=g('email'), service=g('service'), location=g('location'), message=g('message');
+  if(!name||!phone||!email){ alert('Please add your name, phone and email so we can reach you.'); return; }
+  const subject = 'New enquiry: ' + service + ' — ' + name;
+  const body = 'Hello Rizwan,\n\nI\'d like to enquire about First Step Delivery.\n\n• Name: '+name+'\n• Phone: '+phone+'\n• Email: '+email+'\n• Service needed: '+service+'\n• Pickup city: '+(location||'—')+'\n\nDetails:\n'+(message||'—')+'\n\nThank you.';
+  window.location.href = 'mailto:rizwan@firstclickdelivery.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

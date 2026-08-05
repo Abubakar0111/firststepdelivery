@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Careers — Join First Step Delivery Services | Drivers & Riders Wanted</title>
+<meta name="description" content="Join First Step Delivery Services. We're hiring bike riders, car drivers, bus drivers and heavy truck drivers across the UAE and KSA. Apply today." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.perks{padding:80px 0 20px;background:var(--white)}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.perk{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.3s}
+.perk:hover{border-color:var(--sky);transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.perk .pic{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin-bottom:16px}
+.perk .pic svg{width:26px;height:26px;color:#fff}
+.perk h3{font-size:1.1rem;font-weight:700;margin-bottom:7px}
+.perk p{color:var(--slate);font-size:.9rem}
+.roles{padding:80px 0;background:var(--paper)}
+.roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.role-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.role-card:hover{box-shadow:var(--shadow-md);border-color:var(--sky);transform:translateY(-6px)}
+.role-top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.role-ic{width:60px;height:60px;border-radius:16px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-bright),var(--sky));box-shadow:0 10px 24px rgba(37,99,235,.3)}
+.role-ic svg{width:32px;height:32px;color:#fff}
+.role-card h3{font-size:1.4rem;font-weight:700}
+.role-card .role-type{display:inline-block;font-size:.74rem;font-weight:600;color:var(--blue);background:var(--sky-faint);padding:4px 11px;border-radius:999px;margin-top:5px}
+.role-card p.desc{color:var(--slate);font-size:.96rem;margin-bottom:16px}
+.role-req{list-style:none;margin-bottom:22px;display:grid;gap:9px}
+.role-req li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--ink)}
+.role-req li svg{width:18px;height:18px;color:var(--blue-bright);flex:none;margin-top:2px}
+.role-card .btn{margin-top:auto;align-self:flex-start}
+.apply{padding:90px 0;background:var(--white)}
+.apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+.apply-side .eyebrow{margin-bottom:14px}
+.apply-side h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-bottom:14px}
+.apply-side p{color:var(--slate);margin-bottom:24px}
+.apply-steps{display:grid;gap:16px}
+.astep{display:flex;gap:15px;align-items:flex-start}
+.astep .num{width:34px;height:34px;border-radius:10px;flex:none;background:var(--navy);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;display:grid;place-items:center;font-size:.92rem}
+.astep h4{font-size:1rem;font-weight:700;margin-bottom:2px}
+.astep p{font-size:.88rem;color:var(--slate);margin:0}
+.apply-form{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-md)}
+.apply-form h3{font-size:1.35rem;font-weight:700;margin-bottom:6px}
+.apply-form .af-sub{color:var(--slate);font-size:.92rem;margin-bottom:22px}
+.apply-form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:.78rem;color:var(--slate);text-align:center;margin-top:12px}
+@media(max-width:900px){.perks-grid{grid-template-columns:1fr 1fr}.roles-grid{grid-template-columns:1fr}.apply-grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:620px){.perks-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="site-header" data-solid="true">
+  <div class="wrap nav">
+    <a href="index.html#home" class="brand" aria-label="First Step Delivery Services home">
+      <img class="mark-img" src="assets/logo.svg" alt="">
+      <span>First Step Delivery<small>Delivery Services</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#coverage">Coverage</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="careers.html" class="active">Careers</a>
+      <a href="index.html#ceo">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#apply" class="btn btn-primary nav-desktop-cta">Apply Now
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#coverage">Coverage</a>
+  <a href="pricing.html">Pricing &amp; Booking</a>
+  <a href="careers.html">Careers</a>
+  <a href="index.html#ceo">About Rizwan</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="#apply" class="btn btn-primary">Apply Now</a>
+</aside>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Careers at First Step</span>
+    <h1>Drive your career <span class="grad">forward</span> with us</h1>
+    <p>We're growing across the UAE and KSA — and we're looking for reliable riders and drivers to join the team. Good pay, steady work, and a company that has your back.</p>
+    <div class="crumbs"><a href="index.html#home">Home</a> <span>/</span> <span>Careers</span></div>
+  </div>
+</section>
+
+<section class="perks">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin:0 auto 46px">
+      <span class="eyebrow" style="justify-content:center">Why join us</span>
+      <h2>More than just a job</h2>
+      <p style="margin:0 auto">Join a team that values reliability, treats its people right, and gives you the tools to succeed on every trip.</p>
+    </div>
+    <div class="perks-grid">
+      <div class="perk reveal"><div class="pic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M17 6H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Competitive pay</h3><p>Fair, on-time salaries with performance incentives and overtime opportunities.</p></div>
+      <div class="perk reveal"><div class="pic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Steady work</h3><p>Consistent hours and year-round demand — with a trusted, growing company.</p></div>
+      <div class="perk reveal"><div class="pic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M3 11h18" stroke="#fff" stroke-width="1.5"/></svg></div><h3>Well-kept vehicles</h3><p>Ride and drive with confidence — our fleet is maintained, insured and safe.</p></div>
+      <div class="perk reveal"><div class="pic"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#fff" stroke-width="1.8"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6m5 10a5.5 5.5 0 0 0-6-5.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Team that cares</h3><p>Supportive dispatch, real people to talk to, and a boss who started on the road too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="roles" id="roles">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin:0 auto 46px">
+      <span class="eyebrow" style="justify-content:center">Open positions</span>
+      <h2>Roles we're hiring for</h2>
+      <p style="margin:0 auto">Find the role that fits you and apply in a couple of minutes — it goes straight to Rizwan.</p>
+    </div>
+    <div class="roles-grid">
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div class="role-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="17" r="3" stroke="#fff" stroke-width="1.8"/><circle cx="18" cy="17" r="3" stroke="#fff" stroke-width="1.8"/><path d="M6 17 12 8h3l2 4m-2 5-3-9M12 8l-1-3H9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>Bike Rider</h3><span class="role-type">Full-time · UAE / KSA</span></div>
+        </div>
+        <p class="desc">Deliver food, documents and small parcels quickly and safely across the city on a company motorbike.</p>
+        <ul class="role-req">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid motorcycle licence</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Good knowledge of local roads</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Smartphone &amp; basic English/Arabic</li>
+        </ul>
+        <button class="btn btn-primary apply-btn" data-role="Bike Rider">Apply for this role
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div class="role-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11h14l-1.5-4.5A2 2 0 0 0 15.6 5H8.4a2 2 0 0 0-1.9 1.5L5 11Zm0 0v6h2v-2h10v2h2v-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="14" r="1.2" fill="#fff"/><circle cx="16" cy="14" r="1.2" fill="#fff"/></svg></div>
+          <div><h3>Car Driver</h3><span class="role-type">Full-time · UAE / KSA</span></div>
+        </div>
+        <p class="desc">Provide professional driving for passengers, errands and corporate clients — courteous, punctual and safe.</p>
+        <ul class="role-req">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid light-vehicle licence</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clean driving record</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional, well-presented manner</li>
+        </ul>
+        <button class="btn btn-primary apply-btn" data-role="Car Driver">Apply for this role
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div class="role-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="11" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M3 11h18M8 6v11M13 6v11" stroke="#fff" stroke-width="1.5"/><circle cx="7" cy="19" r="1.4" fill="#fff"/><circle cx="17" cy="19" r="1.4" fill="#fff"/></svg></div>
+          <div><h3>Bus Driver</h3><span class="role-type">Full-time · UAE / KSA</span></div>
+        </div>
+        <p class="desc">Drive our Hiace 12-seater for staff shuttles, events and group transport — safe, comfortable journeys every time.</p>
+        <ul class="role-req">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid bus / minibus licence</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Experience with passenger transport</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Strong safety awareness</li>
+        </ul>
+        <button class="btn btn-primary apply-btn" data-role="Bus Driver">Apply for this role
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div class="role-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 15V7h10v8M13 10h4l3 3v2h-2M3 15h2m4 0h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="17" r="2" stroke="#fff" stroke-width="1.8"/></svg></div>
+          <div><h3>Heavy Truck Driver</h3><span class="role-type">Full-time · UAE / KSA</span></div>
+        </div>
+        <p class="desc">Handle heavy cargo and long-haul routes with our pickups and trucks — moving bulk loads reliably and safely.</p>
+        <ul class="role-req">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid heavy-vehicle licence</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Experience with heavy loads / long haul</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Physically fit &amp; dependable</li>
+        </ul>
+        <button class="btn btn-primary apply-btn" data-role="Heavy Truck Driver">Apply for this role
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap apply-grid">
+    <div class="apply-side reveal">
+      <span class="eyebrow">Apply now</span>
+      <h2>Ready to join the team?</h2>
+      <p>Fill in the form and your application opens straight in your email app, addressed to Rizwan. Attach your CV and licence before sending and we'll get back to you.</p>
+      <div class="apply-steps">
+        <div class="astep"><div class="num">1</div><div><h4>Pick your role</h4><p>Choose the position that matches your licence and experience.</p></div></div>
+        <div class="astep"><div class="num">2</div><div><h4>Send your details</h4><p>The form opens a ready-made email to Rizwan — just attach your CV.</p></div></div>
+        <div class="astep"><div class="num">3</div><div><h4>We'll be in touch</h4><p>If it's a match, our team calls you to arrange the next step.</p></div></div>
+      </div>
+      <div class="collab-note" style="margin-top:26px;background:var(--sky-faint);border:1px solid var(--line);color:var(--navy);border-radius:14px;padding:16px 18px;font-size:.92rem">
+        Prefer to talk first? Call or WhatsApp <strong><a href="tel:+971526571654" style="color:var(--blue)">+971 52 657 1654</a></strong>.
+      </div>
+    </div>
+
+    <div class="apply-form reveal">
+      <h3>Application form</h3>
+      <p class="af-sub">All fields marked * are required.</p>
+      <form id="jobForm" novalidate>
+        <div class="field"><label for="jrole">Role you're applying for *</label>
+          <select id="jrole"><option>Bike Rider</option><option>Car Driver</option><option>Bus Driver</option><option>Heavy Truck Driver</option><option>Any available role</option></select>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="jname">Full name *</label><input type="text" id="jname" placeholder="Your name" required></div>
+          <div class="field"><label for="jphone">Phone / WhatsApp *</label><input type="tel" id="jphone" placeholder="+971 …" required></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="jemail">Email *</label><input type="email" id="jemail" placeholder="you@email.com" required></div>
+          <div class="field"><label for="jcity">City you're based in</label><input type="text" id="jcity" placeholder="e.g. Abu Dhabi"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="jlicence">Do you have a valid licence?</label>
+            <select id="jlicence"><option>Yes — valid licence</option><option>Yes — but expiring soon</option><option>No — not yet</option></select>
+          </div>
+          <div class="field"><label for="jexp">Years of experience</label>
+            <select id="jexp"><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="jnote">Anything else you'd like us to know?</label><textarea id="jnote" placeholder="Tell us about your experience, availability, visa status…"></textarea></div>
+        <button type="submit" class="btn btn-primary">Send application to Rizwan
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h13m0 0-5-5m5 5-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-note">Your email app opens with the application ready for rizwan@firstclickdelivery.com — remember to attach your CV.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff">
+          <img class="mark-img" src="assets/logo.svg" alt="">
+          <span>First Step Delivery<small style="color:var(--sky-soft)">Delivery Services</small></span>
+        </div>
+        <p>Fast, reliable delivery and transport across Abu Dhabi, the UAE and KSA — and worldwide shipping wherever you need to send it.</p>
+        <div class="foot-social">
+          <a href="https://wa.me/971526571654" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+          <a href="mailto:rizwan@firstclickdelivery.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="tel:+971526571654" aria-label="Call"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5 8.8 4l1 3-1.7 1.4a12 12 0 0 0 5.5 5.5L15 12l3 1 .5 2.3c.2 1-.6 2-1.6 1.9A15 15 0 0 1 4.6 5.1c-.1-1 .9-1.8 1.9-1.6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Services</h4><a href="index.html#services">Car Drivers</a><a href="index.html#services">Bike Rides</a><a href="index.html#services">Hiace 12-Seater</a><a href="index.html#services">3-Ton Pickup</a><a href="index.html#services">Worldwide Shipping</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="index.html#coverage">Coverage</a><a href="pricing.html">Pricing &amp; Booking</a><a href="careers.html">Careers</a><a href="index.html#ceo">About Rizwan</a><a href="index.html#contact">Contact</a></div>
+      <div class="foot-col"><h4>Reach us</h4><a href="tel:+971526571654">+971 52 657 1654</a><a href="mailto:rizwan@firstclickdelivery.com">rizwan@firstclickdelivery.com</a><p>Abu Dhabi, United Arab Emirates</p><p>Serving UAE &amp; KSA · Open 24/7</p></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> First Step Delivery Services. All rights reserved.</span><span>Owner &amp; CEO — Rizwan Manzoor</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971526571654" target="_blank" rel="noopener" class="fab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a9 9 0 0 1-3.4-3c-.3-.4-.8-1.1-.8-2s.5-1.4.7-1.6c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z"/></svg></a>
+
+<script src="assets/main.js"></script>
+<script>
+// role buttons -> preselect + scroll to form
+document.querySelectorAll('.apply-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const role = btn.dataset.role;
+    const sel = document.getElementById('jrole');
+    [...sel.options].forEach(o => { if(o.value === role) sel.value = role; });
+    document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => document.getElementById('jname').focus(), 500);
+  });
+});
+// submit -> mailto
+document.getElementById('jobForm').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const g = (id) => (document.getElementById(id).value || '').trim();
+  const role=g('jrole'), name=g('jname'), phone=g('jphone'), email=g('jemail'), city=g('jcity'), licence=g('jlicence'), exp=g('jexp'), note=g('jnote');
+  if(!name||!phone||!email){ alert('Please add your name, phone and email so we can contact you.'); return; }
+  const subject = 'Job application: ' + role + ' — ' + name;
+  const body = 'Hello Rizwan,\n\nI would like to apply for a position at First Step Delivery Services.\n\n• Role: '+role+'\n• Name: '+name+'\n• Phone / WhatsApp: '+phone+'\n• Email: '+email+'\n• City: '+(city||'—')+'\n• Licence: '+licence+'\n• Experience: '+exp+'\n\nAbout me:\n'+(note||'—')+'\n\n(I will attach my CV and licence to this email.)\n\nThank you.';
+  window.location.href = 'mailto:rizwan@firstclickdelivery.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
