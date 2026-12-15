@@ -6,7 +6,7 @@
   document.getElementById("ref").textContent = ref || "(none)";
   if (!ref) { st.textContent = "No booking reference in the link."; return; }
   try {
-    const r = await fetch("/api/status?ref=" + encodeURIComponent(ref));
+    const r = await fetch(((window.MEDIAABC||{}).API_BASE||"")+"/api/status?ref=" + encodeURIComponent(ref));
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "Status check failed");
     if (!d.found) { st.textContent = d.message; return; }

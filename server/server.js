@@ -19,6 +19,9 @@ const PUBLIC = path.resolve(__dirname, "..");   // the website files are in the 
 const CURRENCY = "AED";
 const MAX_QTY = 10;
 const MAX_DAYS = 90;
+// Websites allowed to use this payment server (comma separated in ALLOWED_ORIGINS).
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://firststepmove.com,https://www.firststepmove.com")
+  .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean).concat([BASE_URL]);
 
 // ---------- prices ----------
 // Prices come from public/js/rentals-data.js (the same file the website shows),
@@ -171,6 +174,15 @@ function readBody(req) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, BASE_URL);
+  // Let the website on your own domain (static hosting) use this payment server.
+  const origin = req.headers.origin || "";
+  if (url.pathname.startsWith("/api/") && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   try {
     if (req.method === "GET" && url.pathname === "/api/config") {
       return send(res, 200, { mock: MOCK, currency: CURRENCY, items: Object.keys(PRODUCTS).length });

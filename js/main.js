@@ -4,7 +4,10 @@ const R = document.body.dataset.root || '';
 const PAGE = document.body.dataset.page || '';
 const HERO_VIDEO = 'DyMZUCxBaMs';
 const PAGE_VIDEO = '1UkmsN9iWDw';
-window.MEDIAABC = {HERO_VIDEO, PAGE_VIDEO};
+// Payment server. On firststepmove.com (static hosting) the cart talks to the Render server.
+const PAYMENT_SERVER = 'https://mediaabc.onrender.com';
+const API_BASE = (/onrender\.com$|^localhost$|^127\./.test(location.hostname)) ? '' : PAYMENT_SERVER;
+window.MEDIAABC = {HERO_VIDEO, PAGE_VIDEO, API_BASE};
 
 const CONTACT = {
   email:'hello@mediaabc.com', careers:'careers@mediaabc.com',

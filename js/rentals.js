@@ -136,7 +136,7 @@ let tt; function toast(t){let el=document.getElementById('toast'); if(!el){el=do
 const v = id => document.getElementById(id).value.trim();
 const msg = document.getElementById('q-msg');
 let payOnline = false;
-fetch('/api/config').then(r=>r.ok?r.json():null).then(d=>{
+fetch(window.MEDIAABC.API_BASE+'/api/config').then(r=>r.ok?r.json():null).then(d=>{
   if(!d) throw 0; payOnline=true;
   if(d.mock) document.getElementById('q-mode').innerHTML='<span class="mode mock">Test mode: no real payment</span>';
 }).catch(()=>{
@@ -151,10 +151,10 @@ document.getElementById('q-form').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!cart.length) return;
   if(!payOnline){ location.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`; return }
-  const btn=document.getElementById('q-pay'); btn.disabled=true; btn.textContent='Opening secure checkout...'; msg.textContent='';
+  const btn=document.getElementById('q-pay'); btn.disabled=true; btn.textContent='Opening secure checkout... (can take up to a minute)'; msg.textContent='';
   const [first,...rest]=v('q-name').split(' ');
   try{
-    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    const r=await fetch(window.MEDIAABC.API_BASE+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       cart:cart.map(l=>({id:l.id,qty:l.qty,days:l.days})),
       customer:{first_name:first,last_name:rest.join(' '),email:v('q-email'),phone_number:v('q-phone')},
       booking:{start:v('q-start'),end:v('q-end'),notes:v('q-notes')}
