@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test checkout | MediaABC</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="rentals" data-root="/">
+<div id="site-header"></div>
+<section><div class="wrap" style="max-width:720px">
+<div class="card center result" style="padding:44px">
+<span class="mode mock" style="display:inline-block">TEST MODE</span>
+<h1 style="font-size:40px;text-transform:uppercase;margin:14px 0">Test Checkout</h1>
+<p class="muted">No Nomod API key is set, so this page stands in for the real Nomod payment page. Choose what should happen.</p>
+<p class="ctotal" style="justify-content:center"><b id="amt"></b></p>
+<div class="hero-actions" style="justify-content:center">
+<button class="btn btn-primary" data-s="paid" data-p="success">Payment succeeds</button>
+<button class="btn btn-ghost" data-s="failed" data-p="failed">Payment fails</button>
+<button class="btn btn-ghost" data-s="cancelled" data-p="cancelled">Cancel</button></div>
+</div></div></section>
+<div id="site-footer"></div>
+<script src="/js/main.js"></script>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById("amt").textContent="AED "+Number(q.get("amount")).toLocaleString("en-US",{minimumFractionDigits:2});
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{
+  await fetch("/api/mock-result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:q.get("ref"),status:b.dataset.s})});
+  location.href="/"+b.dataset.p+".html?ref="+encodeURIComponent(q.get("ref"));
+});
+</script>
+</body></html>
