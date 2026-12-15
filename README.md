@@ -38,6 +38,14 @@ Bookings
   - Every checkout and payment status is written to server/bookings.log.
   - Payments also show in your Nomod app with the booking reference (MABC-...).
 
+Go live with card payments (Render)
+  1. render.com > sign in with GitHub > New > Blueprint > choose this repo.
+  2. When it asks, paste NOMOD_API_KEY (your Nomod key) and BASE_URL
+     (your Render address, e.g. https://mediaabc.onrender.com). Click Apply.
+  3. Wait for "Live", open the address, pay for the AED 1 test item, refund it in Nomod.
+  4. Optional: Render > Settings > Custom Domain to use your own domain,
+     then change BASE_URL to that domain.
+
 Hosting
   The server must run on a host that supports Node.js (for example a VPS,
   Render, Railway, or cPanel with Node.js). On static hosting (GitHub Pages,

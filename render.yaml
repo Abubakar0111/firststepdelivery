@@ -1,0 +1,15 @@
+# Render blueprint: creates the MediaABC web service with card payments.
+# On Render: New > Blueprint > pick this repo. Then fill in the two secrets it asks for.
+services:
+  - type: web
+    name: mediaabc
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server/server.js
+    healthCheckPath: /api/config
+    envVars:
+      - key: NOMOD_API_KEY
+        sync: false        # paste your Nomod API key in the Render dashboard
+      - key: BASE_URL
+        sync: false        # your site address, e.g. https://mediaabc.onrender.com
