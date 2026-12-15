@@ -1,0 +1,4 @@
+server/.env
+.env
+server/bookings.log
+.DS_Store

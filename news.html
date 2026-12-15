@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's New | MediaABC</title>
+<meta name="description" content="News, announcements and behind-the-scenes stories from MediaABC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="news" data-root="">
+<div id="site-header"></div>
+
+<section class="vhero page">
+  <div class="vbg" data-yt="1UkmsN9iWDw"></div>
+  <div class="wrap">
+    <div class="crumbs reveal"><a href="index.html">Home</a><span>/</span><span>What's New</span></div>
+    <div class="reveal"><span class="eyebrow" style="margin-top:18px">What's New</span>
+    <h1>Latest From<br>the <em>Studio</em></h1>
+    <p class="lead">Announcements, behind-the-scenes stories and production tips from our team.</p>
+    <div class="hero-actions"></div></div>
+  </div>
+  <button class="sound-btn">🔇 Sound off</button>
+</section>
+<section><div class="wrap">
+  <div class="filters reveal" id="n-filters"></div>
+  <div class="grid g3" id="news-all"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta-box reveal">
+  <span class="eyebrow">Newsletter</span><h2 style="font-size:clamp(30px,4.6vw,54px)">Get Studio News First</h2><p>New gear, behind-the-scenes and offers, once a month.</p>
+  <form data-form style="display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap"><input type="email" required placeholder="you@email.com" style="flex:1;min-width:220px"><button class="btn btn-primary">Subscribe</button><div class="form-msg" style="flex-basis:100%">Thanks for subscribing!</div></form>
+</div></div></section>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script src="js/news-data.js"></script><script>renderNews(document.getElementById("news-all"),99,document.getElementById("n-filters"))</script>
+</body>
+</html>
