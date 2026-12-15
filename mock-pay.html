@@ -22,7 +22,7 @@
 const q=new URLSearchParams(location.search);
 document.getElementById("amt").textContent="AED "+Number(q.get("amount")).toLocaleString("en-US",{minimumFractionDigits:2});
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{
-  await fetch("/api/mock-result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:q.get("ref"),status:b.dataset.s})});
+  await fetch(((window.MEDIAABC||{}).API_BASE||"")+"/api/mock-result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:q.get("ref"),status:b.dataset.s})});
   location.href="/"+b.dataset.p+".html?ref="+encodeURIComponent(q.get("ref"));
 });
 </script>
