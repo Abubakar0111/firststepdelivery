@@ -1,4 +1,4 @@
-# Render blueprint: creates the MediaABC web service with card payments.
+# Render blueprint: creates the First Step Move web service with card payments.
 # On Render: New > Blueprint > pick this repo. Then fill in the two secrets it asks for.
 services:
   - type: web

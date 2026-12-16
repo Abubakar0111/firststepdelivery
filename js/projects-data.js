@@ -1,4 +1,4 @@
-/* MediaABC portfolio ("We Create" page).
+/* First Step Move portfolio ("We Create" page).
    HOW TO ADD YOUR PROJECTS
    1. Put your own project photos in  images/projects/  (e.g. images/projects/awards-1.jpg)
    2. Edit a project below: change title, type, client, etc. and list your photo files in "photos".

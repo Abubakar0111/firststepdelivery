@@ -1,8 +1,8 @@
 {
-  "name": "mediaabc-website",
+  "name": "firststepmove-website",
   "version": "1.0.0",
   "private": true,
-  "description": "MediaABC website with equipment rental checkout (Nomod)",
+  "description": "First Step Move website with equipment rental checkout (Nomod)",
   "scripts": {
     "start": "node server/server.js"
   },

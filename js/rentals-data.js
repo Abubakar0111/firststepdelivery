@@ -1,4 +1,4 @@
-/* MediaABC rental catalogue.
+/* First Step Move rental catalogue.
    Each row: [category, brand, model, "spec|spec|spec", badge, price in AED per day]
    The server reads the price from this file too, so a customer cannot change it.
    Photos: put a photo in media-equipments-rentals/img/ named after the item's slug
@@ -24,14 +24,14 @@ window.RENTAL_CATS = [
 ];
 window.RENTALS = [
 /* Packages & test item */
-['packages','MediaABC','Payment Test Item','For testing online payment|Nothing is shipped|Refundable','Test',1],
-['packages','MediaABC','Podcast Studio Kit','3 Shure MV7X mics & arms|Zoom F8n recorder|2 LED lights & backdrop','Kit',950],
-['packages','MediaABC','Interview Kit','Sony FX6 & 24-70 GM lens|2 lights & stands|Wireless lavaliers','Kit',1500],
-['packages','MediaABC','Live Streaming Kit','2 PTZ cameras & switcher|Bonded 5G encoder|Operator included','Live',1800],
-['packages','MediaABC','ARRI ALEXA Mini LF Full Package','ALEXA Mini LF body|3 Signature Primes|Monitor, media & support','Cinema',6000],
-['packages','MediaABC','Flyaway Production Kit','4-camera HD system|Switcher, replay & graphics|Engineer included','Crew',6500],
-['packages','MediaABC','HD OB Van Package','8-camera HD OB van|Replay & commentary|Full broadcast crew','Crew',11000],
-['packages','MediaABC','4K OB Van Package','12-camera 4K / HDR OB van|Box lenses, replay & graphics|Full broadcast crew','Crew',17000],
+['packages','First Step Move','Payment Test Item','For testing online payment|Nothing is shipped|Refundable','Test',1],
+['packages','First Step Move','Podcast Studio Kit','3 Shure MV7X mics & arms|Zoom F8n recorder|2 LED lights & backdrop','Kit',950],
+['packages','First Step Move','Interview Kit','Sony FX6 & 24-70 GM lens|2 lights & stands|Wireless lavaliers','Kit',1500],
+['packages','First Step Move','Live Streaming Kit','2 PTZ cameras & switcher|Bonded 5G encoder|Operator included','Live',1800],
+['packages','First Step Move','ARRI ALEXA Mini LF Full Package','ALEXA Mini LF body|3 Signature Primes|Monitor, media & support','Cinema',6000],
+['packages','First Step Move','Flyaway Production Kit','4-camera HD system|Switcher, replay & graphics|Engineer included','Crew',6500],
+['packages','First Step Move','HD OB Van Package','8-camera HD OB van|Replay & commentary|Full broadcast crew','Crew',11000],
+['packages','First Step Move','4K OB Van Package','12-camera 4K / HDR OB van|Box lenses, replay & graphics|Full broadcast crew','Crew',17000],
 /* Cinema cameras */
 ['cinema','ARRI','ALEXA Mini LF','Large-format sensor|4.5K ARRIRAW & ProRes|Compact cinema body','Top pick',3500],
 ['cinema','ARRI','ALEXA Mini','Super 35 ALEV III sensor|3.4K Open Gate|14+ stops dynamic range','',2200],
@@ -250,11 +250,11 @@ window.RENTALS = [
 ];
 /* Packages reuse photos of their main item */
 window.RENTAL_PHOTO_ALIAS = {
-  'mediaabc-podcast-studio-kit':'shure-mv7x',
-  'mediaabc-interview-kit':'sony-fx6-full-frame-cinema-camera-body-only',
-  'mediaabc-live-streaming-kit':'sony-brc-x1000-4k-ptz',
-  'mediaabc-arri-alexa-mini-lf-full-package':'arri-alexa-mini-lf',
-  'mediaabc-flyaway-production-kit':'sony-hdc-1700',
-  'mediaabc-hd-ob-van-package':'sony-hdc-3300r',
-  'mediaabc-4k-ob-van-package':'sony-hdc-3500'
+  'first-step-move-podcast-studio-kit':'shure-mv7x',
+  'first-step-move-interview-kit':'sony-fx6-full-frame-cinema-camera-body-only',
+  'first-step-move-live-streaming-kit':'sony-brc-x1000-4k-ptz',
+  'first-step-move-arri-alexa-mini-lf-full-package':'arri-alexa-mini-lf',
+  'first-step-move-flyaway-production-kit':'sony-hdc-1700',
+  'first-step-move-hd-ob-van-package':'sony-hdc-3300r',
+  'first-step-move-4k-ob-van-package':'sony-hdc-3500'
 };

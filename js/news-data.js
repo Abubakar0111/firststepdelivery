@@ -5,7 +5,7 @@ window.NEWS = [
   {cat:'Behind the Scenes', date:'Nov 2026', title:'Inside a 12-Camera Live Final', text:'How our crew planned, rigged and delivered a sold-out live broadcast in one day.', img:''},
   {cat:'Creators', date:'Oct 2026', title:'Five Reel Formats Brands Love Right Now', text:'The short-form styles getting the most views for our clients this year.', img:''},
   {cat:'Behind the Scenes', date:'Sep 2026', title:'Lighting a Desert Night Shoot', text:'Our gaffer explains how we lit a wide desert scene with LED and HMI sources.', img:''},
-  {cat:'Announcement', date:'Aug 2026', title:"We're Hiring Camera Operators & Editors", text:'Join our growing team. Send your portfolio to careers@mediaabc.com.', img:''}
+  {cat:'Announcement', date:'Aug 2026', title:"We're Hiring Camera Operators & Editors", text:'Join our growing team. Send your portfolio to careers@firststepmove.com.', img:''}
 ];
 function renderNews(el, max, filterEl){
   let cur='All';
@@ -13,7 +13,7 @@ function renderNews(el, max, filterEl){
     el.innerHTML = NEWS.filter(n=>cur==='All'||n.cat===cur).slice(0,max).map(n=>`
       <article class="post reveal"><div class="thumb" ${n.img?`style="background-image:url('${n.img}')"`:''}>${n.img?'':'<div class="ph"><div>News image</div></div>'}</div>
       <div class="body"><small>${n.cat}</small><h4>${n.title}</h4><p>${n.text}</p><span class="date">${n.date}</span></div></article>`).join('');
-    window.MEDIAABC && window.MEDIAABC.observe(el);
+    window.FSM && window.FSM.observe(el);
   };
   if(filterEl){
     const cats=['All',...new Set(NEWS.map(n=>n.cat))];

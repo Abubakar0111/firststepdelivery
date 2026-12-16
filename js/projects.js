@@ -33,7 +33,7 @@ function render(){
       <div class="shots" data-gallery="${p.title}">${shots(p)}</div>
     </article>`).join('');
   list.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>b.closest('.project').querySelector('.shot').click()));
-  window.MEDIAABC.observe(list);
+  window.FSM.observe(list);
 }
 render();
 })();
