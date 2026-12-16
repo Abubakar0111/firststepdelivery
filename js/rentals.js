@@ -6,7 +6,7 @@ const ITEMS = window.RENTALS.map((r,i)=>{
   return {i, cat:r[0], brand:r[1], model:r[2], specs:r[3].split('|'), badge:r[4], price:+r[5]||0, name, slug:slugify(name)};
 });
 const BY = Object.fromEntries(ITEMS.map(x=>[x.slug,x]));
-const C = window.MEDIAABC.CONTACT;
+const C = window.FSM.CONTACT;
 const PH = window.RENTAL_PHOTOS || {};
 const ALIAS = window.RENTAL_PHOTO_ALIAS || {};
 const photoSlug = s => PH[s] ? s : (ALIAS[s] && PH[ALIAS[s]] ? ALIAS[s] : null);
@@ -73,13 +73,13 @@ function render(){
         <div class="specs">${i.specs.map(s=>`<span>${s}</span>`).join('')}</div>
         <div class="price"><b>${aed(i.price)}</b><small>/ day</small></div>
         <div class="gear-actions"><button class="btn btn-primary add${on?' on':''}" data-id="${i.slug}">${on?'✓ In cart':'+ Add to cart'}</button>
-        <a class="btn btn-ghost" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Hi MediaABC, is the '+i.name+' available to rent?')}">Ask</a></div>
+        <a class="btn btn-ghost" href="mailto:${C.rentals}?subject=${encodeURIComponent('Rental question: '+i.name)}&body=${encodeURIComponent('Hi First Step Move, is the '+i.name+' available to rent?')}">Ask</a></div>
       </div>
     </article>`}).join('') : '<div class="empty">No equipment matches your search. Try another word or category, or <a href="../contact.html" style="color:var(--accent)">ask us</a>.</div>';
 }
 grid.addEventListener('click',e=>{
   const g=e.target.closest('.gear-img');
-  if(g){const i=BY[g.dataset.slug],ps=photoSlug(i.slug),n=ps?PH[ps]:0;if(n){window.MEDIAABC.openLB(Array.from({length:n},(_,k)=>({src:`img/${ps}-${k+1}.jpg`,alt:i.name})),0,i.name)}return}
+  if(g){const i=BY[g.dataset.slug],ps=photoSlug(i.slug),n=ps?PH[ps]:0;if(n){window.FSM.openLB(Array.from({length:n},(_,k)=>({src:`img/${ps}-${k+1}.jpg`,alt:i.name})),0,i.name)}return}
   const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;
   if(inCart(id)){openD();return}
   cart.push({id,qty:1,days:defaultDays()}); save(); render(); updateCart(); toast(BY[id].name+' added to cart');
@@ -136,34 +136,35 @@ let tt; function toast(t){let el=document.getElementById('toast'); if(!el){el=do
 const v = id => document.getElementById(id).value.trim();
 const msg = document.getElementById('q-msg');
 let payOnline = false;
-fetch(window.MEDIAABC.API_BASE+'/api/config').then(r=>r.ok?r.json():null).then(d=>{
+fetch(window.FSM.API_BASE+'/api/config').then(r=>r.ok?r.json():null).then(d=>{
   if(!d) throw 0; payOnline=true;
   if(d.mock) document.getElementById('q-mode').innerHTML='<span class="mode mock">Test mode: no real payment</span>';
 }).catch(()=>{
-  document.getElementById('q-mode').innerHTML='<span class="mode off">Online payment is switched on when the site runs on the MediaABC server. You can still send your booking by WhatsApp.</span>';
-  document.getElementById('q-pay').textContent='Send booking via WhatsApp'; document.getElementById('q-wa').style.display='none';
+  document.getElementById('q-mode').innerHTML='<span class="mode off">Online payment is waking up or not available right now. You can send your booking by email and we will reply with a payment link.</span>';
+  document.getElementById('q-pay').textContent='Send booking by email'; document.getElementById('q-wa').style.display='none';
 });
 function message(){
-  return `Hi MediaABC, I'd like to book this rental.\n\nName: ${v('q-name')}\nPhone: ${v('q-phone')}\nDates: ${v('q-start')||'?'} to ${v('q-end')||'?'}\n\n`+
+  return `Hi First Step Move, I'd like to book this rental.\n\nName: ${v('q-name')}\nPhone: ${v('q-phone')}\nEmail: ${v('q-email')}\nDates: ${v('q-start')||'?'} to ${v('q-end')||'?'}\n\n`+
     cart.map(l=>`- ${BY[l.id].name} x${l.qty}, ${l.days} day(s) = ${aed(lineTotal(l))}`).join('\n')+`\n\nTotal: ${aed(cartTotal())}\nNotes: ${v('q-notes')}`;
 }
 document.getElementById('q-form').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!cart.length) return;
-  if(!payOnline){ location.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`; return }
+  if(!payOnline){ mailBooking(); return }
   const btn=document.getElementById('q-pay'); btn.disabled=true; btn.textContent='Opening secure checkout... (can take up to a minute)'; msg.textContent='';
   const [first,...rest]=v('q-name').split(' ');
   try{
-    const r=await fetch(window.MEDIAABC.API_BASE+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    const r=await fetch(window.FSM.API_BASE+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       cart:cart.map(l=>({id:l.id,qty:l.qty,days:l.days})),
       customer:{first_name:first,last_name:rest.join(' '),email:v('q-email'),phone_number:v('q-phone')},
       booking:{start:v('q-start'),end:v('q-end'),notes:v('q-notes')}
     })});
     const d=await r.json(); if(!r.ok||!d.url) throw new Error(d.error||'Checkout failed');
     location.href=d.url;
-  }catch(err){ msg.textContent='Could not start payment: '+err.message+'. Please try again or book by WhatsApp.'; btn.disabled=false; btn.textContent='Pay securely with card' }
+  }catch(err){ msg.textContent='Could not start payment: '+err.message+'. Please try again or send your booking by email.'; btn.disabled=false; btn.textContent='Pay securely with card' }
 });
-document.getElementById('q-wa').onclick=()=>{location.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`};
+function mailBooking(){ location.href=`mailto:${C.rentals}?subject=${encodeURIComponent('Rental booking: '+v('q-name'))}&body=${encodeURIComponent(message())}` }
+document.getElementById('q-wa').onclick=mailBooking;
 
 /* ---------- start ---------- */
 const h=location.hash.slice(1); if(h && catName[h]) state.cat=h;

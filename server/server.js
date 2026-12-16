@@ -1,4 +1,4 @@
-// MediaABC website + equipment rental checkout with Nomod Hosted Checkout
+// First Step Move website + equipment rental checkout with Nomod Hosted Checkout
 // Runs with plain Node.js 18 or newer. No packages to install.
 // Start:  node server.js   then open http://localhost:3000
 
@@ -93,7 +93,7 @@ async function createCheckout(cart, customer, booking) {
   if (!items.length) throw Object.assign(new Error("Cart is empty"), { status: 400 });
 
   const b = cleanBooking(booking);
-  const reference_id = "MABC-" + Date.now() + "-" + crypto.randomBytes(3).toString("hex");
+  const reference_id = "FSM-" + Date.now() + "-" + crypto.randomBytes(3).toString("hex");
   const body = {
     reference_id,
     amount: money(total),
@@ -102,7 +102,7 @@ async function createCheckout(cart, customer, booking) {
     success_url: `${BASE_URL}/success.html?ref=${reference_id}`,
     failure_url: `${BASE_URL}/failed.html?ref=${reference_id}`,
     cancelled_url: `${BASE_URL}/cancelled.html?ref=${reference_id}`,
-    metadata: { source: "mediaabc-rentals", start: b.start, end: b.end, notes: b.notes },
+    metadata: { source: "firststepmove-rentals", start: b.start, end: b.end, notes: b.notes },
   };
   const c = cleanCustomer(customer);
   if (c) body.customer = c;
@@ -212,7 +212,7 @@ const server = http.createServer(async (req, res) => {
     fs.stat(full, (err, st) => {
       if (!err && st.isDirectory()) { res.writeHead(301, { Location: url.pathname + "/" }); return res.end(); }
       fs.readFile(full, (err2, buf) => {
-        if (err2) { res.writeHead(404, { "Content-Type": "text/html" }); return res.end('<h1>Page not found</h1><a href="/">Back to MediaABC</a>'); }
+        if (err2) { res.writeHead(404, { "Content-Type": "text/html" }); return res.end('<h1>Page not found</h1><a href="/">Back to First Step Move</a>'); }
         const ext = path.extname(full).toLowerCase();
         res.writeHead(200, { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": ext === ".jpg" ? "public, max-age=604800" : "no-cache" });
         res.end(buf);
@@ -225,7 +225,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\nMediaABC website running at ${BASE_URL}`);
+  console.log(`\nFirst Step Move website running at ${BASE_URL}`);
   console.log(`Rental items with prices: ${Object.keys(PRODUCTS).length}`);
   console.log(MOCK
     ? "MODE: MOCK (no NOMOD_API_KEY set). No real payment will be made.\n"

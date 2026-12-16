@@ -1,4 +1,4 @@
-/* MediaABC shared script: header, footer, video heroes, lightbox, forms */
+/* First Step Move shared script: header, footer, video heroes, lightbox, forms */
 (function(){
 const R = document.body.dataset.root || '';
 const PAGE = document.body.dataset.page || '';
@@ -7,13 +7,13 @@ const PAGE_VIDEO = '1UkmsN9iWDw';
 // Payment server. On firststepmove.com (static hosting) the cart talks to the Render server.
 const PAYMENT_SERVER = 'https://mediaabc.onrender.com';
 const API_BASE = (/onrender\.com$|^localhost$|^127\./.test(location.hostname)) ? '' : PAYMENT_SERVER;
-window.MEDIAABC = {HERO_VIDEO, PAGE_VIDEO, API_BASE};
+window.FSM = {HERO_VIDEO, PAGE_VIDEO, API_BASE};
 
 const CONTACT = {
-  email:'hello@mediaabc.com', careers:'careers@mediaabc.com',
-  phone:'+971 00 000 0000', phoneRaw:'+971000000000', whatsapp:'971000000000'
+  email:'info@firststepmove.com', careers:'careers@firststepmove.com',
+  rentals:'rentals@firststepmove.com'
 };
-window.MEDIAABC.CONTACT = CONTACT;
+window.FSM.CONTACT = CONTACT;
 
 const NAV = [
   {id:'home',label:'Home',href:'index.html'},
@@ -25,6 +25,7 @@ const NAV = [
     {label:'Creator Content',note:'Reels, podcasts, social',href:'creator-content.html'}
   ]},
   {id:'we-create',label:'We Create',href:'we-create.html'},
+  {id:'locations',label:'Locations',href:'locations.html'},
   {id:'news',label:"What's New",href:'news.html'},
   {id:'contact',label:'Contact Us',href:'contact.html'}
 ];
@@ -40,9 +41,9 @@ if(header){
     return `<li><a href="${R}${n.href}"${active}>${n.label}</a></li>`;
   }).join('');
   header.outerHTML = `
-  <div class="topbar">🎬 We're hiring camera operators, editors &amp; producers. Send your portfolio to <a href="mailto:${CONTACT.careers}">${CONTACT.careers}</a></div>
+  <div class="topbar">📍 UAE · Saudi Arabia · Kuwait · Qatar · UK · USA · Australia <span class="tb-sep">|</span> <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div>
   <header class="site"><div class="wrap nav">
-    <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>Media<b>ABC</b></span></a>
+    <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>First Step <b>Move</b></span></a>
     <ul class="menu" id="menu">${items}</ul>
     <div class="nav-cta"><a href="${R}contact.html" class="btn btn-primary">Start a Project</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
@@ -58,8 +59,9 @@ if(footer){
   <footer class="site"><div class="wrap">
     <div class="foot">
       <div>
-        <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>Media<b>ABC</b></span></a>
-        <p style="margin-top:16px;max-width:330px">Film, live broadcast, equipment rentals and creator content, made with care from the first frame to the final screen.</p>
+        <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>First Step <b>Move</b></span></a>
+        <p style="margin-top:16px;max-width:330px">Film, live broadcast, equipment rentals and creator content across the UAE, Saudi Arabia, Kuwait, Qatar, the UK, the USA and Australia. Founded by Rizwan.</p>
+        <p style="margin-top:12px"><a href="mailto:${CONTACT.email}" class="btn btn-primary btn-sm">✉️ ${CONTACT.email}</a></p>
         <div class="socials">
           <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
@@ -78,25 +80,25 @@ if(footer){
       <div><h5>Company</h5><ul>
         <li><a href="${R}about.html">About Us</a></li>
         <li><a href="${R}we-create.html">We Create</a></li>
+        <li><a href="${R}locations.html">Locations</a></li>
         <li><a href="${R}news.html">What's New</a></li>
         <li><a href="mailto:${CONTACT.careers}">Careers</a></li>
         <li><a href="${R}contact.html">Contact</a></li></ul></div>
-      <div><h5>Offices</h5>
-        <div class="office"><b>Head Office</b>Your street address, City, UAE</div>
-        <div class="office"><b>Branch Office</b>Your street address, City, Country</div>
-        <p>${CONTACT.email}<br>${CONTACT.phone}</p>
+      <div><h5>Our Locations</h5><ul class="foot-locs">
+        <li>🇦🇪 United Arab Emirates <small>Head office</small></li><li>🇸🇦 Saudi Arabia</li><li>🇰🇼 Kuwait</li><li>🇶🇦 Qatar</li>
+        <li>🇬🇧 United Kingdom</li><li>🇺🇸 United States</li><li>🇦🇺 Australia</li></ul>
+        <p style="margin-top:14px"><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>
       </div>
     </div>
-    <div class="copy"><span>© ${new Date().getFullYear()} MediaABC. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+    <div class="copy"><span>© ${new Date().getFullYear()} First Step Move. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
   </div></footer>
-  <a class="wa" href="https://wa.me/${CONTACT.whatsapp}" aria-label="WhatsApp us"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
   <div class="vmodal" id="vmodal"><div class="vmodal-inner"><button class="lb-close" data-close-v aria-label="Close">✕</button><div id="vmodal-slot" style="width:100%;height:100%"></div></div></div>`;
 }
 
 /* ---------- YouTube helpers ---------- */
 const ytThumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const ytEmbed = (id,opts='') => `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${opts}`;
-window.MEDIAABC.ytThumb = ytThumb;
+window.FSM.ytThumb = ytThumb;
 
 // background video heroes: <div class="vbg" data-yt="ID"></div>
 document.querySelectorAll('.vbg[data-yt]').forEach(el=>{
@@ -134,7 +136,7 @@ document.querySelectorAll('.yt[data-yt]').forEach(el=>{
 const vm = document.getElementById('vmodal'), slot = document.getElementById('vmodal-slot');
 function openVideo(id){ if(!vm)return; slot.innerHTML=`<iframe src="${ytEmbed(id,'&autoplay=1')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`; vm.classList.add('open'); }
 function closeVideo(){ if(!vm)return; vm.classList.remove('open'); slot.innerHTML=''; }
-window.MEDIAABC.openVideo = openVideo;
+window.FSM.openVideo = openVideo;
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-play]'); if(p){e.preventDefault();openVideo(p.dataset.play||HERO_VIDEO)}
   if(e.target.closest('[data-close-v]') || e.target===vm) closeVideo();
@@ -174,7 +176,7 @@ document.addEventListener('keydown',e=>{
 });
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){idx=(idx+(d<0?1:-1)+set.length)%set.length;renderLB()}});
-window.MEDIAABC.openLB=openLB;
+window.FSM.openLB=openLB;
 // any [data-gallery] container: its .shot children become a lightbox set
 document.addEventListener('click',e=>{
   const s=e.target.closest('.shot'); if(!s)return;
@@ -185,8 +187,8 @@ document.addEventListener('click',e=>{
 
 /* ---------- reveal + counters ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-window.MEDIAABC.observe = root => (root||document).querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
-window.MEDIAABC.observe();
+window.FSM.observe = root => (root||document).querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+window.FSM.observe();
 const co=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,suf=el.dataset.suffix||'+';let st=null;
   const step=t=>{if(!st)st=t;const p=Math.min((t-st)/1600,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};

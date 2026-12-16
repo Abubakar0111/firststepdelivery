@@ -1,8 +1,8 @@
-MEDIAABC WEBSITE + EQUIPMENT RENTAL PAYMENTS (NOMOD)
+FIRST STEP MOVE WEBSITE + EQUIPMENT RENTAL PAYMENTS (NOMOD)
 ====================================================
 
 What it is
-  The full MediaABC website (the files in this repo) plus a small Node.js server
+  The full First Step Move website (the files in this repo) plus a small Node.js server
   (server/server.js) that takes rental bookings and payments with Nomod Hosted Checkout.
   Customers add equipment to the cart, choose quantity and number of days,
   and pay by card. Prices are per day.
@@ -22,10 +22,10 @@ Real payments
   1. Nomod app: Settings > Tools & customisations > Apps & APIs >
      create a key with Hosted Checkout enabled.
   2. Copy server/.env.example to server/.env and paste the key after NOMOD_API_KEY=
-  3. Set BASE_URL to your real website address (for example https://www.mediaabc.com)
+  3. Set BASE_URL to your real website address (for example https://firststepmove.com)
      so Nomod sends customers back to your site after paying.
   4. Restart: node server/server.js   (it prints "MODE: LIVE")
-  5. Test first: add "MediaABC Payment Test Item" (AED 1), pay with your own card,
+  5. Test first: add "First Step Move Payment Test Item" (AED 1), pay with your own card,
      then refund it from the Nomod app.
 
 Prices
@@ -36,7 +36,7 @@ Prices
 
 Bookings
   - Every checkout and payment status is written to server/bookings.log.
-  - Payments also show in your Nomod app with the booking reference (MABC-...).
+  - Payments also show in your Nomod app with the booking reference (FSM-...).
 
 Go live with card payments (Render)
   1. render.com > sign in with GitHub > New > Blueprint > choose this repo.
@@ -50,7 +50,7 @@ Hosting
   The server must run on a host that supports Node.js (for example a VPS,
   Render, Railway, or cPanel with Node.js). On static hosting (GitHub Pages,
   Netlify static, normal web hosting), the site still works but the cart sends the
-  booking by WhatsApp instead of taking card payment.
+  booking by email instead of taking card payment.
 
 Safety
   - The API key stays on the server (.env). It is never sent to the browser.
