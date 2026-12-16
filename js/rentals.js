@@ -31,7 +31,7 @@ const ICONS = {
  mics:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/>',
  wireless:'<rect x="8" y="8" width="8" height="13" rx="2"/><path d="M12 8V3M8 5a6 6 0 018 0"/>'
 };
-const icon = c => `<svg viewBox="0 0 24 24" fill="none" stroke="#c8ff3d" stroke-width="1.3">${ICONS[c]||ICONS.cinema}</svg>`;
+const icon = c => `<svg viewBox="0 0 24 24" fill="none" stroke="#e3a83c" stroke-width="1.3">${ICONS[c]||ICONS.cinema}</svg>`;
 const catName = Object.fromEntries(CATS);
 
 /* ---------- state ---------- */

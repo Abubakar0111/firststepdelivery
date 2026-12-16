@@ -30,6 +30,11 @@ const NAV = [
   {id:'contact',label:'Contact Us',href:'contact.html'}
 ];
 
+/* ---------- favicon ---------- */
+if(!document.querySelector('link[rel=icon]')){
+  document.head.insertAdjacentHTML('beforeend',`<link rel="icon" type="image/png" href="${R}images/favicon.png"><link rel="apple-touch-icon" href="${R}images/apple-touch-icon.png"><meta name="theme-color" content="#0b0d11">`);
+}
+
 /* ---------- header ---------- */
 const header = document.getElementById('site-header');
 if(header){
@@ -43,7 +48,7 @@ if(header){
   header.outerHTML = `
   <div class="topbar">📍 UAE · Saudi Arabia · Kuwait · Qatar · UK · USA · Australia <span class="tb-sep">|</span> <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div>
   <header class="site"><div class="wrap nav">
-    <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>First Step <b>Move</b></span></a>
+    <a href="${R}index.html" class="logo" aria-label="FirstStep Move home"><img src="${R}images/logo-icon.png" alt=""><span class="lt"><span><b>FIRSTSTEP</b> <i>MOVE</i></span><small>Camera &amp; Shooting</small></span></a>
     <ul class="menu" id="menu">${items}</ul>
     <div class="nav-cta"><a href="${R}contact.html" class="btn btn-primary">Start a Project</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
@@ -59,7 +64,7 @@ if(footer){
   <footer class="site"><div class="wrap">
     <div class="foot">
       <div>
-        <a href="${R}index.html" class="logo"><span class="logo-mark">▶</span><span>First Step <b>Move</b></span></a>
+        <a href="${R}index.html" aria-label="FirstStep Move home"><img class="foot-logo" src="${R}images/logo-full.png" alt="FirstStep Move, Camera &amp; Shooting"></a>
         <p style="margin-top:16px;max-width:330px">Film, live broadcast, equipment rentals and creator content across the UAE, Saudi Arabia, Kuwait, Qatar, the UK, the USA and Australia. Founded by Rizwan.</p>
         <p style="margin-top:12px"><a href="mailto:${CONTACT.email}" class="btn btn-primary btn-sm">✉️ ${CONTACT.email}</a></p>
         <div class="socials">
